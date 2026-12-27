@@ -657,7 +657,7 @@
 
   <script>
     // Paste your deployed Apps Script Web App URL (/exec) here:
-    const API_URL = '';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzAcuzRmsuXr8gi5jDK9JD1aj5qlcr8fPQ7Qjtu7nST6rLSFbu3MFseZou99lMyrfyM/exec';
 
     let REPORT = null;
     let activeTab = 'overview';
@@ -1258,7 +1258,7 @@
     function exportActiveCSV() {
       if (!REPORT) return;
       let rows = [];
-      let filename = `RIASE_2027_${activeTab}.csv`;
+      let filename = `RNIASE_2027_${activeTab}.csv`;
 
       if (activeTab === 'boys' || activeTab === 'girls') {
         const d = REPORT[activeTab];

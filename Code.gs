@@ -12,7 +12,7 @@ const CONFIG = {
   DASH_SHEET: 'Dashboard',
   CTRL_SHEET: 'Admin_Control',
   EVENT_SHEET: 'Event_Wise_List',
-  REG_PREFIX: 'RIASE-2027-',
+  REG_PREFIX: 'RNIASE-2027-',
   DEFAULT_MAX_OUTDOOR: 4,
   DEFAULT_MAX_INDOOR: 4,
   DEFAULT_DEADLINE: '2027-01-05 23:59',
@@ -74,24 +74,44 @@ const HEADERS = [
 function onOpen() {
   SpreadsheetApp.getUi()
     .createMenu('Athletic Meet Admin')
-    .addItem('1. Build / Refresh Dashboard', 'setupAll')
-    .addItem('2. Generate All Organized Lists (Outdoor/Indoor/Doubles/Class)', 'generateAllOrganizedSheets')
+    .addItem('0. Refresh FULL Workbook (Dashboard + All Sheets + Theme)', 'refreshEverything')
+    .addSeparator()
+    .addItem('1. Build / Refresh Dashboard Only', 'setupAll')
+    .addItem('2. Generate All Organized Lists (+ Sport Wise Data)', 'generateAllOrganizedSheets')
     .addSeparator()
     .addItem('Toggle Registration (OPEN / CLOSED)', 'toggleRegistration')
-    .addItem('Format Registrations Sheet', 'formatRegistrationsSheet')
+    .addItem('Format Registrations Sheet (Fit Columns)', 'formatRegistrationsSheet')
     .addToUi();
+}
+
+/**
+ * One-click: builds Dashboard (first tab), formats Registrations, and builds ALL organized tabs
+ */
+function refreshEverything() {
+  setupAll();
+  formatRegistrationsSheet();
+  generateAllOrganizedSheets();
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const dash = ss.getSheetByName(CONFIG.DASH_SHEET);
+  if (dash) {
+    ss.setActiveSheet(dash);
+    ss.moveActiveSheet(1);
+  }
 }
 
 /**
  * Run once from Apps Script editor (or Admin Menu) to build everything
  */
 function setupAll() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
   const reg = setupSheet();
   const ctrl = setupAdminControl();
   const dash = setupDashboard();
   reg.setTabColor('#1d4ed8');
   ctrl.setTabColor('#d97706');
   dash.setTabColor('#0f172a');
+  ss.setActiveSheet(dash);
+  ss.moveActiveSheet(1);
 }
 
 function doGet(e) {
@@ -157,7 +177,7 @@ function lookupRegistration(regId, phone) {
 
   const targetId = String(regId || '').trim().toUpperCase();
   const targetPhone = String(phone || '').replace(/\D/g, '');
-  if (!targetId) return { success: false, message: 'Please enter your Registration ID (e.g. RIASE-2027-0001).' };
+  if (!targetId) return { success: false, message: 'Please enter your Registration ID (e.g. RNIASE-2027-0001).' };
   if (!/^[6-9]\d{9}$/.test(targetPhone)) return { success: false, message: 'Please enter your registered 10-digit mobile number.' };
 
   const sheet = setupSheet();
@@ -600,6 +620,9 @@ function formatRegistrationsSheet() {
   const sheet = ss.getSheetByName(CONFIG.REG_SHEET);
   if (!sheet) return;
 
+  const lastRow = sheet.getLastRow();
+
+  // Official RNIASE Navy Header with wrap (no clipping behind filter arrows)
   const headerRange = sheet.getRange(1, 1, 1, HEADERS.length);
   headerRange
     .setFontWeight('bold')
@@ -609,25 +632,26 @@ function formatRegistrationsSheet() {
     .setFontColor('#ffffff')
     .setHorizontalAlignment('center')
     .setVerticalAlignment('middle')
-    .setBorder(true, true, true, true, true, true, '#0f172a', SpreadsheetApp.BorderStyle.SOLID);
-  sheet.setRowHeight(1, 34);
+    .setWrapStrategy(SpreadsheetApp.WrapStrategy.WRAP)
+    .setBorder(true, true, true, true, true, true, '#1e3a8a', SpreadsheetApp.BorderStyle.SOLID);
+  sheet.setRowHeight(1, 46);
   sheet.setFrozenRows(1);
 
-  const lastRow = sheet.getLastRow();
   if (lastRow > 1) {
     const genders = sheet.getRange(2, 5, lastRow - 1, 1).getValues();
     for (let i = 0; i < genders.length; i++) {
       styleRegistrationRow(sheet, 2 + i, String(genders[i][0] || '').trim());
     }
+    sheet.setRowHeights(2, lastRow - 1, 38);
   }
 
-  // Filter for admin sorting/searching
-  if (!sheet.getFilter()) {
-    sheet.getRange(1, 1, Math.max(lastRow, 2), HEADERS.length).createFilter();
-  }
+  // Recreate filter cleanly across all rows
+  const existingFilter = sheet.getFilter();
+  if (existingFilter) existingFilter.remove();
+  sheet.getRange(1, 1, Math.max(lastRow, 2), HEADERS.length).createFilter();
 
-  // Clean column widths
-  const widths = [155, 130, 180, 120, 85, 100, 100, 120, 260, 95, 240, 90, 240, 110];
+  // Generous column widths so header text + filter icon fit cleanly
+  const widths = [165, 160, 190, 130, 105, 140, 145, 145, 270, 135, 250, 130, 245, 165];
   widths.forEach((w, i) => sheet.setColumnWidth(i + 1, w));
 }
 
@@ -1099,15 +1123,119 @@ function generateAllOrganizedSheets() {
   // 6. Girls_Summary (Complete structured report: KPIs + Course/Year + Game-Wise + Student×Game Tick Matrix)
   const girlsCount = generateGirlsSummary(ss, data);
 
+  // 7. Sport_Wise_Data (Every sport/event as its own grouped printable block: Men & Women separated)
+  const sportBlocks = generateSportWiseData(ss, data);
+
   SpreadsheetApp.getUi().alert(
     'Organized sheets ready!\n' +
     '• Outdoor_List: ' + outRows.length + ' entries\n' +
     '• Indoor_List: ' + inRows.length + ' entries\n' +
     '• Doubles_Teams: ' + dblRows.length + ' pairs\n' +
     '• Class_Wise_List: ' + classRows.length + ' students\n' +
-    '• Boys_Summary: ' + boysCount + ' boys (structured report + matrix)\n' +
-    '• Girls_Summary: ' + girlsCount + ' girls (structured report + matrix)'
+    '• Boys_Summary: ' + boysCount + ' boys\n' +
+    '• Girls_Summary: ' + girlsCount + ' girls\n' +
+    '• Sport_Wise_Data: ' + sportBlocks + ' sport tables'
   );
+}
+
+/**
+ * Builds dedicated Sport_Wise_Data tab:
+ * Clean grouped printable section for every single Outdoor & Indoor sport (separated by Men / Women)
+ */
+function generateSportWiseData(ss, allData) {
+  let sh = ss.getSheetByName('Sport_Wise_Data');
+  if (!sh) sh = ss.insertSheet('Sport_Wise_Data');
+  sh.clear();
+  sh.setTabColor('#0284c7');
+  sh.setHiddenGridlines(true);
+
+  const COLS = 10; // Sr, Reg ID, Full Name, Roll No, Course, Year, Mobile, Partner, Sign / Present, Position
+  const headers = ['Sr', 'Reg ID', 'Full Name', 'Roll No', 'Course', 'Year', 'Mobile', 'Partner (Doubles)', 'Sign / Present', 'Position (1/2/3)'];
+
+  // Title Banner
+  sh.getRange(1, 1, 1, COLS).merge()
+    .setValue('SPORT-WISE STUDENT DATA — ANNUAL ATHLETIC MEET 2027 (RADHANATH IASE, KATAKA)')
+    .setBackground('#0f172a').setFontColor('#ffffff').setFontWeight('bold')
+    .setFontSize(12).setHorizontalAlignment('left').setVerticalAlignment('middle');
+  sh.setRowHeight(1, 38);
+  sh.getRange(2, 1, 1, COLS).merge()
+    .setValue('RNIASE-2027 Official Event-Day Sheets  |  Print-ready grouped by Sport & Category (Men / Women)')
+    .setBackground('#e2e8f0').setFontColor('#1e293b').setFontSize(9.5).setFontWeight('bold')
+    .setHorizontalAlignment('left').setVerticalAlignment('middle');
+  sh.setRowHeight(2, 22);
+
+  let row = 4;
+  let blocks = 0;
+
+  const appendSportBlock = (type, evName, genderLabel, colIdx, bannerBg) => {
+    const matches = allData
+      .filter(r => {
+        if (String(r[4]).trim() !== genderLabel) return false;
+        const s = String(r[colIdx] || '');
+        return s && s !== 'None' && s.indexOf(evName) !== -1;
+      })
+      .sort((a, b) => `${a[5]}|${a[6]}|${String(a[3]).toUpperCase()}`.localeCompare(`${b[5]}|${b[6]}|${String(b[3]).toUpperCase()}`));
+
+    // Sport Section Banner
+    sh.getRange(row, 1, 1, COLS).merge()
+      .setValue(`${type.toUpperCase()}  ·  ${evName} — ${genderLabel.toUpperCase()}  (${matches.length} student${matches.length === 1 ? '' : 's'})`)
+      .setBackground(bannerBg).setFontColor('#ffffff').setFontWeight('bold')
+      .setFontSize(10.5).setHorizontalAlignment('left').setVerticalAlignment('middle');
+    sh.setRowHeight(row, 28);
+    row++;
+
+    // Table Header
+    sh.getRange(row, 1, 1, COLS).setValues([headers])
+      .setBackground('#f1f5f9').setFontColor('#0f172a').setFontWeight('bold')
+      .setFontSize(9.5).setHorizontalAlignment('center').setVerticalAlignment('middle')
+      .setWrapStrategy(SpreadsheetApp.WrapStrategy.WRAP);
+    sh.setRowHeight(row, 28);
+    const startTable = row - 1;
+    row++;
+
+    if (matches.length > 0) {
+      const tableRows = matches.map((r, idx) => {
+        const partner = (type === 'Indoor' && DOUBLES_EVENTS.indexOf(evName) !== -1) ? extractPartner(r[12], evName) : '—';
+        return [idx + 1, r[1], r[2], r[3], r[5], r[6], "'" + String(r[7] || ''), partner, '', ''];
+      });
+      const body = sh.getRange(row, 1, tableRows.length, COLS);
+      body.setValues(tableRows).setFontSize(9.5).setVerticalAlignment('middle').setHorizontalAlignment('center');
+      sh.getRange(row, 3, tableRows.length, 1).setHorizontalAlignment('left').setFontWeight('bold');
+      sh.getRange(row, 7, tableRows.length, 1).setNumberFormat('@');
+      sh.getRange(row, 8, tableRows.length, 1).setHorizontalAlignment('left').setWrap(true);
+      const bgs = tableRows.map((_, i) => Array(COLS).fill(i % 2 === 1 ? '#f8fafc' : '#ffffff'));
+      body.setBackgrounds(bgs);
+      sh.setRowHeights(row, tableRows.length, 28);
+      row += tableRows.length;
+    } else {
+      sh.getRange(row, 1, 1, COLS).merge().setValue('No students registered yet.')
+        .setFontColor('#64748b').setFontStyle('italic').setFontSize(9).setHorizontalAlignment('left');
+      sh.setRowHeight(row, 24);
+      row++;
+    }
+
+    sh.getRange(startTable, 1, row - startTable, COLS)
+      .setBorder(true, true, true, true, true, true, '#cbd5e1', SpreadsheetApp.BorderStyle.SOLID);
+    sh.setRowHeight(row, 14);
+    row++;
+    blocks++;
+  };
+
+  OUTDOOR_EVENTS.forEach(ev => {
+    if (ev.gender === 'Both' || ev.gender === 'Men') appendSportBlock('Outdoor', ev.name, 'Men', 8, '#1e3a8a');
+    if (ev.gender === 'Both' || ev.gender === 'Women') appendSportBlock('Outdoor', ev.name, 'Women', 8, '#9d174d');
+  });
+
+  INDOOR_EVENTS.forEach(evName => {
+    appendSportBlock('Indoor', evName, 'Men', 10, '#0f766e');
+    appendSportBlock('Indoor', evName, 'Women', 10, '#be185d');
+  });
+
+  // Fit-to-column widths
+  const widths = [48, 145, 195, 120, 82, 92, 125, 200, 125, 115];
+  widths.forEach((w, i) => sh.setColumnWidth(i + 1, w));
+
+  return blocks;
 }
 
 /**
