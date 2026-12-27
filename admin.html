@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Official Admin Dashboard — Annual Athletic Meet 2027 | Radhanath IASE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --navy: #0f172a;
+      --navy-2: #1e3a8a;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --pink: #db2777;
+      --pink-dark: #9d174d;
+      --pink-soft: #fdf2f8;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --orange: #ea580c;
+      --orange-soft: #fff7ed;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --radius: 16px;
+      --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Login Gate */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    }
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 32px 26px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
+      text-align: center;
+    }
+    .login-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .login-card h1 {
+      font-family: 'Satoshi', 'Inter', sans-serif;
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .login-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+    .pin-input {
+      width: 100%;
+      padding: 13px 16px;
+      font-size: 18px;
+      letter-spacing: 0.28em;
+      text-align: center;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      outline: none;
+      font-weight: 700;
+      color: var(--ink);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      margin-bottom: 12px;
+    }
+    .pin-input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .btn-primary:hover { opacity: 0.94; }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .err-msg {
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #b91c1c;
+      min-height: 18px;
+    }
+    .warn-box {
+      background: var(--amber-soft);
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      font-size: 12.5px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .back-link:hover { color: var(--blue); }
+
+    /* App Layout */
+    .app { display: none; min-height: 100vh; padding-bottom: 48px; }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 20px 18px 28px;
+    }
+    .hero-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .hero-title small {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      margin-bottom: 3px;
+    }
+    .hero-title h1 {
+      font-family: 'Satoshi', 'Inter', sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-top: 6px;
+    }
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.22); }
+    .btn-ghost.danger:hover { background: rgba(239, 68, 68, 0.35); border-color: rgba(239, 68, 68, 0.5); }
+
+    .container {
+      max-width: 1320px;
+      margin: -14px auto 0;
+      padding: 0 16px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 6px;
+      background: var(--surface);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 1 0 auto;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s;
+      white-space: nowrap;
+    }
+    .tab-btn:hover { color: var(--ink); background: #f8fafc; }
+    .tab-btn.active { background: var(--navy); color: #fff; }
+    .tab-btn.active[data-tab="boys"] { background: var(--blue); }
+    .tab-btn.active[data-tab="girls"] { background: var(--pink); }
+    .tab-btn.active[data-tab="doubles"] { background: var(--teal); }
+    .tab-btn.active[data-tab="students"] { background: #4f46e5; }
+
+    /* Alerts Strip */
+    .alerts-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .alert-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--amber-soft);
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 12px;
+    }
+    .alert-pill.red {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+      box-shadow: 0 4px 14px -8px rgba(15, 23, 42, 0.08);
+    }
+    .kpi-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .kpi-val {
+      font-family: 'Satoshi', 'Inter', sans-serif;
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+    .kpi-card.blue { background: var(--blue-soft); border-color: #bfdbfe; }
+    .kpi-card.blue .kpi-val { color: #1d4ed8; }
+    .kpi-card.pink { background: var(--pink-soft); border-color: #fbcfe8; }
+    .kpi-card.pink .kpi-val { color: #be185d; }
+    .kpi-card.orange { background: var(--orange-soft); border-color: #fed7aa; }
+    .kpi-card.orange .kpi-val { color: #c2410c; }
+    .kpi-card.teal { background: var(--teal-soft); border-color: #99f6e4; }
+    .kpi-card.teal .kpi-val { color: #0f766e; }
+    .kpi-card.green { background: #ecfdf5; border-color: #a7f3d0; }
+    .kpi-card.green .kpi-val { color: #047857; }
+
+    /* Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .chart-box {
+      padding: 14px 16px 16px;
+      height: 260px;
+      position: relative;
+    }
+    .chart-box.tall { height: 320px; }
+
+    /* Cards & Tables */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .card-head {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f8fafc;
+    }
+    .card-head h2 {
+      font-family: 'Satoshi', 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .card-head small {
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+    .card-head.blue { background: #eff6ff; border-bottom-color: #bfdbfe; }
+    .card-head.blue h2 { color: #1e3a8a; }
+    .card-head.pink { background: #fdf2f8; border-bottom-color: #fbcfe8; }
+    .card-head.pink h2 { color: #831843; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-bar input,
+    .filter-bar select {
+      padding: 7px 11px;
+      font-size: 13px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fff;
+      color: var(--ink);
+      outline: none;
+      font-family: inherit;
+    }
+    .filter-bar input:focus,
+    .filter-bar select:focus { border-color: var(--blue); }
+
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 520px; }
+    th, td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+      white-space: nowrap;
+    }
+    th {
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+    td.left, th.left { text-align: left; }
+    tbody tr:hover { background: #f8fafc; }
+    tr.clickable { cursor: pointer; }
+    tr.clickable:hover td:first-child { color: var(--blue); }
+    tbody tr.total-row td {
+      background: #eff6ff;
+      font-weight: 800;
+      color: #0f172a;
+      border-top: 2px solid #cbd5e1;
+    }
+    tbody tr.total-row.pink td { background: #fdf2f8; }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .pill.out { background: var(--orange-soft); color: #c2410c; }
+    .pill.in { background: var(--teal-soft); color: #0f766e; }
+    .pill.men { background: var(--blue-soft); color: #1d4ed8; }
+    .pill.women { background: var(--pink-soft); color: #be185d; }
+    .pill.open { background: var(--green-soft); color: #166534; }
+    .pill.closed { background: #fee2e2; color: #991b1b; }
+    .pill.heats { background: var(--amber-soft); color: #b45309; border: 1px solid #fcd34d; }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      margin: 0 2px;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      background: #fff;
+    }
+    .icon-btn.wa { background: #dcfce7; color: #166534; border-color: #86efac; }
+    .icon-btn.call { background: var(--blue-soft); color: #1d4ed8; border-color: #bfdbfe; }
+
+    .matrix-table { min-width: 1200px; font-size: 12px; }
+    .matrix-table th {
+      font-size: 10px;
+      padding: 8px 6px;
+      white-space: normal;
+      line-height: 1.25;
+      min-width: 64px;
+    }
+    .matrix-table td { padding: 8px 6px; }
+    .matrix-table td.tick {
+      background: var(--green-soft);
+      color: #15803d;
+      font-weight: 900;
+      font-size: 13px;
+    }
+    .sticky-col {
+      position: sticky;
+      left: 0;
+      background: #fff;
+      z-index: 1;
+      box-shadow: 2px 0 6px -4px rgba(0, 0, 0, 0.12);
+    }
+    th.sticky-col { background: #f1f5f9; z-index: 2; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 16px;
+    }
+    .empty { padding: 28px 18px; text-align: center; color: var(--muted); font-size: 13.5px; }
+    .panel { display: none; }
+    .panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+    /* Event Drilldown Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 780px;
+      max-height: 86vh;
+      background: var(--surface);
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 16px 20px;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-head h3 { font-family: 'Satoshi', 'Inter', sans-serif; font-size: 17px; font-weight: 800; }
+    .modal-close {
+      background: rgba(255, 255, 255, 0.16);
+      border: none;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .modal-body { padding: 0; overflow-y: auto; }
+
+    /* Official Print Footer */
+    .print-sign {
+      display: none;
+      margin-top: 34px;
+      padding-top: 14px;
+      border-top: 1px solid #cbd5e1;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #334155;
+    }
+    .print-sign div { text-align: center; min-width: 170px; padding-top: 28px; }
+
+    .loading-toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      display: none;
+      z-index: 60;
+    }
+
+    @media print {
+      .hero-actions, .tabs, .filter-bar, .loading-toast, .alerts-strip, .icon-btn, .modal-backdrop { display: none !important; }
+      body { background: #fff; }
+      .hero { background: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 14px 18px; }
+      .container { margin-top: 12px; padding: 0; max-width: 100%; }
+      .card { box-shadow: none; break-inside: avoid; border-color: #cbd5e1; }
+      .matrix-table { min-width: 0; font-size: 8.5px; }
+      .matrix-table th, .matrix-table td { padding: 3px 2px; }
+      .print-sign { display: flex !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PIN Login Screen -->
+  <div class="login-wrap" id="loginView">
+    <div class="login-card">
+      <div class="login-badge">Official Admin Portal</div>
+      <h1>Athletic Meet 2027</h1>
+      <p>Radhanath IASE, Kataka · Notice No. 2040</p>
+      <div class="warn-box" id="apiWarn" style="display:none;">
+        <strong>Setup needed:</strong> Paste your Apps Script Web App URL into <code>API_URL</code> inside <code>admin.html</code>.
+      </div>
+      <form id="loginForm">
+        <input type="password" id="pinInput" class="pin-input" inputmode="numeric" maxlength="12" placeholder="••••" autocomplete="off" required />
+        <button type="submit" class="btn-primary" id="loginBtn">Unlock Official Dashboard</button>
+      </form>
+      <div class="err-msg" id="loginErr"></div>
+      <a href="index.html" class="back-link">← Back to Registration Form</a>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard App -->
+  <div class="app" id="appView">
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="hero-title">
+          <small>Radhanath IASE, Kataka · Notice No. 2040 · Session 2026–2027</small>
+          <h1>Annual Athletic Meet 2027 — Official Dashboard</h1>
+          <div class="hero-meta">
+            <span class="meta-chip" id="generatedAt">Loading...</span>
+            <span class="meta-chip" id="deadlineChip">Meet: 12–13 Jan 2027 (Sunshine Field)</span>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button class="btn-ghost" onclick="loadReport()">↻ Refresh</button>
+          <button class="btn-ghost" onclick="exportActiveCSV()">↓ Export CSV</button>
+          <button class="btn-ghost" onclick="window.print()">⎙ Print Report</button>
+          <button class="btn-ghost danger" onclick="logout()">Lock</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <nav class="tabs" id="tabs">
+        <button class="tab-btn active" data-tab="overview">Overview</button>
+        <button class="tab-btn" data-tab="boys">Boys Report</button>
+        <button class="tab-btn" data-tab="girls">Girls Report</button>
+        <button class="tab-btn" data-tab="doubles">Doubles Teams</button>
+        <button class="tab-btn" data-tab="students">All Students</button>
+      </nav>
+
+      <div class="alerts-strip" id="alertsStrip"></div>
+
+      <section class="panel active" id="panel-overview"></section>
+      <section class="panel" id="panel-boys"></section>
+      <section class="panel" id="panel-girls"></section>
+      <section class="panel" id="panel-doubles"></section>
+      <section class="panel" id="panel-students"></section>
+
+      <div class="print-sign">
+        <div>Prepared by<br><strong>Athletic Society</strong></div>
+        <div>Verified by<br><strong>Secretary / Officer-in-Charge</strong></div>
+        <div>Approved by<br><strong>Principal, Radhanath IASE, Kataka</strong></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Event Drilldown Modal -->
+  <div class="modal-backdrop" id="eventModal" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalTitle">Event Participants</h3>
+          <small id="modalSub" style="color:#cbd5e1"></small>
+        </div>
+        <button class="modal-close" onclick="closeModal()">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="loading-toast" id="toast">Refreshing live data...</div>
+
+  <script>
+    // Paste your deployed Apps Script Web App URL (/exec) here:
+    const API_URL = '';
+
+    let REPORT = null;
+    let activeTab = 'overview';
+    let charts = {};
+    const PIN_KEY = 'riase_admin_pin_2027';
+
+    const $ = id => document.getElementById(id);
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+    function showToast(msg) { const t = $('toast'); t.textContent = msg; t.style.display = 'block'; }
+    function hideToast() { $('toast').style.display = 'none'; }
+
+    function destroyCharts() {
+      Object.values(charts).forEach(c => { try { c.destroy(); } catch (e) {} });
+      charts = {};
+    }
+
+    function daysUntil(deadlineStr) {
+      if (!deadlineStr) return null;
+      const iso = String(deadlineStr).replace(' ', 'T') + ':00+05:30';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return null;
+      return Math.max(0, Math.ceil((d.getTime() - Date.now()) / 86400000));
+    }
+
+    function contactLinks(mobile) {
+      const m = String(mobile || '').replace(/\D/g, '');
+      if (m.length !== 10) return esc(mobile);
+      return `${esc(m)} <a class="icon-btn call" href="tel:+91${m}" title="Call">Call</a><a class="icon-btn wa" href="https://wa.me/91${m}" target="_blank" rel="noopener" title="WhatsApp">WA</a>`;
+    }
+
+    if (!API_URL) $('apiWarn').style.display = 'block';
+
+    const savedPin = sessionStorage.getItem(PIN_KEY);
+    if (savedPin && API_URL) fetchReport(savedPin, true);
+
+    $('loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const pin = $('pinInput').value.trim();
+      if (!API_URL) { $('loginErr').textContent = 'Set API_URL inside admin.html first.'; return; }
+      if (!pin) return;
+      fetchReport(pin, false);
+    });
+
+    async function fetchReport(pin, silent) {
+      $('loginErr').textContent = '';
+      if (!silent) { $('loginBtn').disabled = true; $('loginBtn').textContent = 'Checking...'; }
+      else showToast('Loading live report...');
+
+      try {
+        const url = `${API_URL}?action=adminReport&pin=${encodeURIComponent(pin)}&_t=${Date.now()}`;
+        const res = await fetch(url, { method: 'GET', redirect: 'follow' });
+        const data = await res.json();
+
+        if (!data || !data.success) {
+          sessionStorage.removeItem(PIN_KEY);
+          $('loginView').style.display = 'flex';
+          $('appView').style.display = 'none';
+          $('loginErr').textContent = (data && data.message) ? data.message : 'Invalid PIN or access denied.';
+          return;
+        }
+
+        sessionStorage.setItem(PIN_KEY, pin);
+        REPORT = data;
+        $('loginView').style.display = 'none';
+        $('appView').style.display = 'block';
+        renderAll();
+      } catch (err) {
+        $('loginErr').textContent = 'Connection error. Check API_URL and redeploy Apps Script.';
+      } finally {
+        $('loginBtn').disabled = false;
+        $('loginBtn').textContent = 'Unlock Official Dashboard';
+        hideToast();
+      }
+    }
+
+    function loadReport() {
+      const pin = sessionStorage.getItem(PIN_KEY);
+      if (pin) fetchReport(pin, true);
+    }
+
+    function logout() {
+      sessionStorage.removeItem(PIN_KEY);
+      REPORT = null;
+      destroyCharts();
+      $('pinInput').value = '';
+      $('loginErr').textContent = '';
+      $('appView').style.display = 'none';
+      $('loginView').style.display = 'flex';
+    }
+
+    $('tabs').addEventListener('click', e => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      activeTab = btn.dataset.tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === `panel-${activeTab}`));
+    });
+
+    function renderAll() {
+      if (!REPORT) return;
+      $('generatedAt').textContent = `Updated: ${REPORT.generatedAt}`;
+      const dl = daysUntil(REPORT.deadline);
+      $('deadlineChip').textContent = dl !== null
+        ? `Deadline: ${dl} day${dl === 1 ? '' : 's'} left · Meet: 12–13 Jan 2027`
+        : 'Meet: 12–13 Jan 2027 (Sunshine Field)';
+
+      renderAlerts();
+      renderOverview();
+      renderGenderPanel('boys', REPORT.boys, 'blue', 'Boys');
+      renderGenderPanel('girls', REPORT.girls, 'pink', 'Girls');
+      renderDoubles();
+      renderAllStudents();
+    }
+
+    function renderAlerts() {
+      const a = REPORT.alerts || { missingPartnerCount: 0, heatsEvents: [] };
+      const pills = [];
+      if (a.heatsEvents && a.heatsEvents.length) {
+        pills.push(`<div class="alert-pill">⚡ Heats Needed (≥8 in Men/Women): ${a.heatsEvents.map(e => esc(e.name)).join(', ')}</div>`);
+      }
+      if (a.missingPartnerCount > 0) {
+        pills.push(`<div class="alert-pill red">⚠ ${a.missingPartnerCount} Double entry has missing partner details</div>`);
+      }
+      $('alertsStrip').innerHTML = pills.join('');
+    }
+
+    function renderOverview() {
+      const s = REPORT.summary;
+      const boyPct = s.totalStudents ? Math.round((s.boys / s.totalStudents) * 100) : 0;
+      const girlPct = s.totalStudents ? (100 - boyPct) : 0;
+      const statusPill = s.status === 'OPEN'
+        ? '<span class="pill open">OPEN</span>'
+        : '<span class="pill closed">CLOSED</span>';
+
+      const mRows = REPORT.overviewMatrix.map(r => `
+        <tr>
+          <td class="left"><strong>${esc(r.label)}</strong></td>
+          <td>${r.men}</td>
+          <td>${r.women}</td>
+          <td><strong>${r.total}</strong></td>
+          <td>${r.outSlots}</td>
+          <td>${r.inSlots}</td>
+        </tr>`).join('');
+
+      const outRows = REPORT.outdoorOverview.map(e => `
+        <tr class="clickable" onclick="openEventModal('${esc(e.name).replace(/'/g, "\\'")}', 'outdoor')">
+          <td class="left"><strong>${esc(e.name)}</strong>${e.genderRule !== 'Both' ? ` <small style="color:#64748b">(${e.genderRule})</small>` : ''}</td>
+          <td>${e.men}</td>
+          <td>${e.women}</td>
+          <td><strong>${e.total}</strong></td>
+          <td>${(e.men >= 8 || e.women >= 8) ? '<span class="pill heats">Heats</span>' : '<span style="color:#64748b;font-size:11px">Final</span>'}</td>
+        </tr>`).join('');
+
+      const inRows = REPORT.indoorOverview.map(e => `
+        <tr class="clickable" onclick="openEventModal('${esc(e.name).replace(/'/g, "\\'")}', 'indoor')">
+          <td class="left"><strong>${esc(e.name)}</strong></td>
+          <td>${e.men}</td>
+          <td>${e.women}</td>
+          <td><strong>${e.total}</strong></td>
+        </tr>`).join('');
+
+      $('panel-overview').innerHTML = `
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">Total Students</div><div class="kpi-val">${s.totalStudents}</div><div class="kpi-sub">Avg ${s.avgEvents} games/student</div></div>
+          <div class="kpi-card blue"><div class="kpi-label">Boys (Men)</div><div class="kpi-val">${s.boys}</div><div class="kpi-sub">${boyPct}% of total</div></div>
+          <div class="kpi-card pink"><div class="kpi-label">Girls (Women)</div><div class="kpi-val">${s.girls}</div><div class="kpi-sub">${girlPct}% of total</div></div>
+          <div class="kpi-card orange"><div class="kpi-label">Outdoor Slots</div><div class="kpi-val">${s.outSlots}</div><div class="kpi-sub">13 Track & Field events</div></div>
+          <div class="kpi-card teal"><div class="kpi-label">Indoor Slots</div><div class="kpi-val">${s.inSlots}</div><div class="kpi-sub">${s.doublesCount || 0} Doubles entries</div></div>
+          <div class="kpi-card green"><div class="kpi-label">Form Status</div><div class="kpi-val" style="font-size:18px;padding-top:4px;">${statusPill}</div><div class="kpi-sub">Total ${s.totalEntries} slots</div></div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="card" style="margin-bottom:0">
+            <div class="card-head"><h2>Boys vs Girls Share</h2></div>
+            <div class="chart-box"><canvas id="chartGender"></canvas></div>
+          </div>
+          <div class="card" style="margin-bottom:0">
+            <div class="card-head"><h2>Course × Year Breakdown</h2></div>
+            <div class="chart-box"><canvas id="chartCourse"></canvas></div>
+          </div>
+          <div class="card" style="margin-bottom:0">
+            <div class="card-head"><h2>Daily Registration Trend</h2></div>
+            <div class="chart-box"><canvas id="chartTrend"></canvas></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="card-head"><h2>Official Course × Year × Gender Matrix</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th class="left">Course / Year</th><th>Boys</th><th>Girls</th><th>Total</th><th>Outdoor Slots</th><th>Indoor Slots</th></tr>
+              </thead>
+              <tbody>
+                ${mRows}
+                <tr class="total-row">
+                  <td class="left">Grand Total</td>
+                  <td>${s.boys}</td>
+                  <td>${s.girls}</td>
+                  <td>${s.totalStudents}</td>
+                  <td>${s.outSlots}</td>
+                  <td>${s.inSlots}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head"><h2>Outdoor Events</h2><small>Click any event to view list</small></div>
+            <div class="chart-box tall"><canvas id="chartOutdoor"></canvas></div>
+            <div class="table-wrap">
+              <table style="min-width:340px">
+                <thead><tr><th class="left">Event</th><th>Men</th><th>Women</th><th>Total</th><th>Format</th></tr></thead>
+                <tbody>${outRows}</tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>Indoor Games</h2><small>Click any game to view list</small></div>
+            <div class="chart-box tall"><canvas id="chartIndoor"></canvas></div>
+            <div class="table-wrap">
+              <table style="min-width:300px">
+                <thead><tr><th class="left">Game</th><th>Men</th><th>Women</th><th>Total</th></tr></thead>
+                <tbody>${inRows}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+
+      buildOverviewCharts();
+    }
+
+    function buildOverviewCharts() {
+      destroyCharts();
+      if (typeof Chart === 'undefined') return;
+      const s = REPORT.summary;
+
+      charts.gender = new Chart($('chartGender'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Boys (Men)', 'Girls (Women)'],
+          datasets: [{ data: [s.boys, s.girls], backgroundColor: ['#2563eb', '#db2777'], borderWidth: 0 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'bottom' } } }
+      });
+
+      charts.course = new Chart($('chartCourse'), {
+        type: 'bar',
+        data: {
+          labels: REPORT.overviewMatrix.map(r => r.label.replace(' — ', ' ')),
+          datasets: [
+            { label: 'Boys', data: REPORT.overviewMatrix.map(r => r.men), backgroundColor: '#2563eb', borderRadius: 6 },
+            { label: 'Girls', data: REPORT.overviewMatrix.map(r => r.women), backgroundColor: '#db2777', borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } } },
+          plugins: { legend: { position: 'bottom' } }
+        }
+      });
+
+      const tr = REPORT.dailyTrend || [];
+      charts.trend = new Chart($('chartTrend'), {
+        type: 'line',
+        data: {
+          labels: tr.length ? tr.map(t => t.date.slice(5)) : ['No data'],
+          datasets: [{
+            label: 'Registrations',
+            data: tr.length ? tr.map(t => t.total) : [0],
+            borderColor: '#0f172a',
+            backgroundColor: 'rgba(37, 99, 235, 0.12)',
+            fill: true,
+            tension: 0.35,
+            pointRadius: 4
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, ticks: { precision: 0 } }, x: { grid: { display: false } } },
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      charts.outdoor = new Chart($('chartOutdoor'), {
+        type: 'bar',
+        data: {
+          labels: REPORT.outdoorOverview.map(e => e.name),
+          datasets: [
+            { label: 'Men', data: REPORT.outdoorOverview.map(e => e.men), backgroundColor: '#2563eb' },
+            { label: 'Women', data: REPORT.outdoorOverview.map(e => e.women), backgroundColor: '#db2777' }
+          ]
+        },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          scales: { x: { stacked: true, beginAtZero: true, ticks: { precision: 0 } }, y: { stacked: true, grid: { display: false }, ticks: { font: { size: 10 } } } },
+          plugins: { legend: { position: 'top' } }
+        }
+      });
+
+      charts.indoor = new Chart($('chartIndoor'), {
+        type: 'bar',
+        data: {
+          labels: REPORT.indoorOverview.map(e => e.name),
+          datasets: [
+            { label: 'Men', data: REPORT.indoorOverview.map(e => e.men), backgroundColor: '#0d9488' },
+            { label: 'Women', data: REPORT.indoorOverview.map(e => e.women), backgroundColor: '#db2777' }
+          ]
+        },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          scales: { x: { stacked: true, beginAtZero: true, ticks: { precision: 0 } }, y: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 } } } },
+          plugins: { legend: { position: 'top' } }
+        }
+      });
+    }
+
+    function openEventModal(evName, type) {
+      const colKey = type === 'outdoor' ? 'outdoorEvents' : 'indoorEvents';
+      const all = [
+        ...REPORT.boys.students.map(s => ({ ...s, gender: 'Men' })),
+        ...REPORT.girls.students.map(s => ({ ...s, gender: 'Women' }))
+      ];
+      const matches = all.filter(s => String(s[colKey] || '').indexOf(evName) !== -1)
+        .sort((a, b) => a.gender.localeCompare(b.gender) || a.course.localeCompare(b.course) || a.rollNo.localeCompare(b.rollNo));
+
+      $('modalTitle').textContent = evName;
+      $('modalSub').textContent = `${type === 'outdoor' ? 'Outdoor Event' : 'Indoor Game'} · ${matches.length} participant${matches.length === 1 ? '' : 's'}`;
+
+      if (!matches.length) {
+        $('modalBody').innerHTML = '<div class="empty">No participants registered for this event yet.</div>';
+      } else {
+        const rows = matches.map((s, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td class="left"><strong>${esc(s.name)}</strong><br><small style="color:#64748b">${esc(s.rollNo)}</small></td>
+            <td><span class="pill ${s.gender === 'Men' ? 'men' : 'women'}">${s.gender}</span></td>
+            <td>${esc(s.course)} (${esc(s.year)})</td>
+            <td class="left">${contactLinks(s.mobile)}</td>
+          </tr>`).join('');
+        $('modalBody').innerHTML = `
+          <div class="table-wrap">
+            <table style="min-width:520px">
+              <thead><tr><th>Sr</th><th class="left">Name & Roll No</th><th>Gender</th><th>Class</th><th class="left">Contact</th></tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>`;
+      }
+      $('eventModal').classList.add('open');
+    }
+
+    function closeModal() { $('eventModal').classList.remove('open'); }
+
+    function renderGenderPanel(key, data, theme, label) {
+      const cyRows = data.cyBreakdown.map(r => `
+        <tr>
+          <td class="left"><strong>${esc(r.label)}</strong></td>
+          <td>${r.count}</td>
+          <td>${r.outSlots}</td>
+          <td>${r.inSlots}</td>
+          <td><strong>${r.totalSlots}</strong></td>
+          <td>${r.avg}</td>
+        </tr>`).join('');
+
+      const gameRows = data.gameStats.map(g => `
+        <tr class="clickable" onclick="openEventModal('${esc(g.name).replace(/'/g, "\\'")}', '${g.type.toLowerCase()}')">
+          <td><span class="pill ${g.type === 'Outdoor' ? 'out' : 'in'}">${g.type}</span></td>
+          <td class="left"><strong>${esc(g.name)}</strong></td>
+          <td>${g.b1}</td>
+          <td>${g.b2}</td>
+          <td>${g.m1}</td>
+          <td>${g.m2}</td>
+          <td><strong>${g.total}</strong></td>
+          <td>${g.pct}%</td>
+        </tr>`).join('');
+
+      const gameHeads = data.gameNames.map(n => `<th>${esc(n)}</th>`).join('');
+
+      $(`panel-${key}`).innerHTML = `
+        <div class="kpi-grid">
+          <div class="kpi-card ${theme}"><div class="kpi-label">Total ${label}</div><div class="kpi-val">${data.total}</div></div>
+          <div class="kpi-card"><div class="kpi-label">B.Ed. ${label}</div><div class="kpi-val">${data.bed}</div></div>
+          <div class="kpi-card"><div class="kpi-label">M.Ed. ${label}</div><div class="kpi-val">${data.med}</div></div>
+          <div class="kpi-card orange"><div class="kpi-label">Outdoor Slots</div><div class="kpi-val">${data.outSlots}</div></div>
+          <div class="kpi-card teal"><div class="kpi-label">Indoor Slots</div><div class="kpi-val">${data.inSlots}</div></div>
+          <div class="kpi-card green"><div class="kpi-label">Avg Games</div><div class="kpi-val">${data.avg}</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head ${theme}"><h2>1. ${label} — Course & Year Breakdown</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th class="left">Course / Year</th><th>${label} Count</th><th>Outdoor</th><th>Indoor</th><th>Total Slots</th><th>Avg / Student</th></tr></thead>
+              <tbody>
+                ${cyRows}
+                <tr class="total-row ${theme === 'pink' ? 'pink' : ''}">
+                  <td class="left">Grand Total</td><td>${data.total}</td><td>${data.outSlots}</td><td>${data.inSlots}</td><td>${data.totalEntries}</td><td>${data.avg}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head ${theme}"><h2>2. ${label} — Game-Wise Structured Count</h2><small>Click any row for participant list</small></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Type</th><th class="left">Game / Event</th><th>B.Ed. 1st</th><th>B.Ed. 2nd</th><th>M.Ed. 1st</th><th>M.Ed. 2nd</th><th>Total ${label}</th><th>% of ${label}</th></tr></thead>
+              <tbody>${gameRows}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head ${theme}">
+            <h2>3. ${label} Master Matrix — Student × Game (✓)</h2>
+            <div class="filter-bar">
+              <input type="text" id="search-${key}" placeholder="Search name, roll, mobile..." oninput="filterMatrix('${key}')" />
+              <select id="filter-${key}" onchange="filterMatrix('${key}')">
+                <option value="ALL">All Course & Year</option>
+                <option value="B.Ed.|1st Year">B.Ed. — 1st Year</option>
+                <option value="B.Ed.|2nd Year">B.Ed. — 2nd Year</option>
+                <option value="M.Ed.|1st Year">M.Ed. — 1st Year</option>
+                <option value="M.Ed.|2nd Year">M.Ed. — 2nd Year</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="matrix-table">
+              <thead>
+                <tr><th>Sr</th><th class="left sticky-col">Student Name</th><th>Roll No</th><th>Class</th><th>Mobile</th><th>Out</th><th>In</th><th>Total</th>${gameHeads}</tr>
+              </thead>
+              <tbody id="matrix-body-${key}"></tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      filterMatrix(key);
+    }
+
+    function filterMatrix(key) {
+      const data = REPORT[key];
+      const q = ($(`search-${key}`)?.value || '').trim().toLowerCase();
+      const cls = $(`filter-${key}`)?.value || 'ALL';
+      const tbody = $(`matrix-body-${key}`);
+      if (!tbody) return;
+
+      const list = data.students.filter(s => {
+        if (cls !== 'ALL' && `${s.course}|${s.year}` !== cls) return false;
+        if (!q) return true;
+        return `${s.name} ${s.rollNo} ${s.mobile} ${s.regId}`.toLowerCase().includes(q);
+      });
+
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="${8 + data.gameNames.length}" class="empty">No matching records found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map((s, idx) => {
+        const tickCells = s.ticks.map(t => t ? '<td class="tick">✓</td>' : '<td></td>').join('');
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td class="left sticky-col"><strong>${esc(s.name)}</strong><br><small style="color:#64748b">${esc(s.regId)}</small></td>
+            <td>${esc(s.rollNo)}</td>
+            <td>${esc(s.course)} (${esc(s.year)})</td>
+            <td>${esc(s.mobile)}</td>
+            <td>${s.outCount}</td>
+            <td>${s.inCount}</td>
+            <td><strong>${s.totalCount}</strong></td>
+            ${tickCells}
+          </tr>`;
+      }).join('');
+    }
+
+    function renderDoubles() {
+      const events = [...new Set(REPORT.doubles.map(d => d.event))];
+      const opts = events.map(e => `<option value="${esc(e)}">${esc(e)}</option>`).join('');
+      $('panel-doubles').innerHTML = `
+        <div class="card">
+          <div class="card-head">
+            <h2>Doubles & Mix Doubles Teams (${REPORT.doubles.length})</h2>
+            <div class="filter-bar">
+              <select id="filter-doubles" onchange="filterDoubles()">
+                <option value="ALL">All Double Events</option>${opts}
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Sr</th><th class="left">Event</th><th class="left">Student Name</th><th>Roll No</th><th>Class</th><th class="left">Contact</th><th class="left">Partner Details</th></tr></thead>
+              <tbody id="doubles-body"></tbody>
+            </table>
+          </div>
+        </div>`;
+      filterDoubles();
+    }
+
+    function filterDoubles() {
+      const ev = $('filter-doubles')?.value || 'ALL';
+      const tbody = $('doubles-body');
+      const list = REPORT.doubles.filter(d => ev === 'ALL' || d.event === ev);
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="empty">No double teams registered yet.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.map((d, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td class="left"><span class="pill in">${esc(d.event)}</span></td>
+          <td class="left"><strong>${esc(d.name)}</strong></td>
+          <td>${esc(d.rollNo)}</td>
+          <td>${esc(d.course)} (${esc(d.year)})</td>
+          <td class="left">${contactLinks(d.mobile)}</td>
+          <td class="left">${esc(d.partner)}</td>
+        </tr>`).join('');
+    }
+
+    function renderAllStudents() {
+      $('panel-students').innerHTML = `
+        <div class="card">
+          <div class="card-head">
+            <h2>All Registered Students (${REPORT.summary.totalStudents})</h2>
+            <div class="filter-bar">
+              <input type="text" id="search-all" placeholder="Search name, roll, mobile..." oninput="filterAllStudents()" />
+              <select id="gender-all" onchange="filterAllStudents()">
+                <option value="ALL">All Genders</option>
+                <option value="Men">Boys (Men)</option>
+                <option value="Women">Girls (Women)</option>
+              </select>
+              <select id="class-all" onchange="filterAllStudents()">
+                <option value="ALL">All Classes</option>
+                <option value="B.Ed.|1st Year">B.Ed. — 1st Year</option>
+                <option value="B.Ed.|2nd Year">B.Ed. — 2nd Year</option>
+                <option value="M.Ed.|1st Year">M.Ed. — 1st Year</option>
+                <option value="M.Ed.|2nd Year">M.Ed. — 2nd Year</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table style="min-width:960px">
+              <thead>
+                <tr><th>Sr</th><th class="left">Name & Reg ID</th><th>Roll No</th><th>Gender</th><th>Class</th><th class="left">Contact</th><th>Out</th><th>In</th><th class="left">Events</th></tr>
+              </thead>
+              <tbody id="all-students-body"></tbody>
+            </table>
+          </div>
+        </div>`;
+      filterAllStudents();
+    }
+
+    function filterAllStudents() {
+      const q = ($('search-all')?.value || '').trim().toLowerCase();
+      const g = $('gender-all')?.value || 'ALL';
+      const c = $('class-all')?.value || 'ALL';
+      const all = [
+        ...REPORT.boys.students.map(s => ({ ...s, gender: 'Men' })),
+        ...REPORT.girls.students.map(s => ({ ...s, gender: 'Women' }))
+      ].sort((a, b) => a.course.localeCompare(b.course) || a.year.localeCompare(b.year) || a.rollNo.localeCompare(b.rollNo));
+
+      const list = all.filter(s => {
+        if (g !== 'ALL' && s.gender !== g) return false;
+        if (c !== 'ALL' && `${s.course}|${s.year}` !== c) return false;
+        if (!q) return true;
+        return `${s.name} ${s.rollNo} ${s.mobile} ${s.regId} ${s.outdoorEvents} ${s.indoorEvents}`.toLowerCase().includes(q);
+      });
+
+      const tbody = $('all-students-body');
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="9" class="empty">No matching students found.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.map((s, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td class="left"><strong>${esc(s.name)}</strong><br><small style="color:#64748b">${esc(s.regId)}</small></td>
+          <td>${esc(s.rollNo)}</td>
+          <td><span class="pill ${s.gender === 'Men' ? 'men' : 'women'}">${s.gender}</span></td>
+          <td>${esc(s.course)} (${esc(s.year)})</td>
+          <td class="left">${contactLinks(s.mobile)}</td>
+          <td>${s.outCount}</td>
+          <td>${s.inCount}</td>
+          <td class="left" style="white-space:normal;max-width:300px;font-size:11.5px">
+            ${s.outdoorEvents && s.outdoorEvents !== 'None' ? `<span class="pill out">Out</span> ${esc(s.outdoorEvents)}<br>` : ''}
+            ${s.indoorEvents && s.indoorEvents !== 'None' ? `<span class="pill in">In</span> ${esc(s.indoorEvents)}` : ''}
+          </td>
+        </tr>`).join('');
+    }
+
+    function exportActiveCSV() {
+      if (!REPORT) return;
+      let rows = [];
+      let filename = `RIASE_2027_${activeTab}.csv`;
+
+      if (activeTab === 'boys' || activeTab === 'girls') {
+        const d = REPORT[activeTab];
+        rows.push(['Sr', 'Reg ID', 'Name', 'Roll No', 'Course', 'Year', 'Mobile', 'Outdoor Count', 'Indoor Count', 'Total', ...d.gameNames]);
+        d.students.forEach((s, i) => {
+          rows.push([i + 1, s.regId, s.name, s.rollNo, s.course, s.year, s.mobile, s.outCount, s.inCount, s.totalCount, ...s.ticks.map(t => t ? 'YES' : '')]);
+        });
+      } else if (activeTab === 'doubles') {
+        rows.push(['Sr', 'Event', 'Reg ID', 'Name', 'Roll No', 'Course', 'Year', 'Mobile', 'Partner']);
+        REPORT.doubles.forEach((d, i) => {
+          rows.push([i + 1, d.event, d.regId, d.name, d.rollNo, d.course, d.year, d.mobile, d.partner]);
+        });
+      } else if (activeTab === 'students') {
+        rows.push(['Sr', 'Reg ID', 'Name', 'Roll No', 'Gender', 'Course', 'Year', 'Mobile', 'Outdoor Events', 'Indoor Events', 'Partners']);
+        const all = [...REPORT.boys.students.map(s => ({ ...s, gender: 'Men' })), ...REPORT.girls.students.map(s => ({ ...s, gender: 'Women' }))];
+        all.forEach((s, i) => rows.push([i + 1, s.regId, s.name, s.rollNo, s.gender, s.course, s.year, s.mobile, s.outdoorEvents, s.indoorEvents, s.partnerDetails]));
+      } else {
+        rows.push(['Course / Year', 'Boys', 'Girls', 'Total', 'Outdoor Slots', 'Indoor Slots']);
+        REPORT.overviewMatrix.forEach(r => rows.push([r.label, r.men, r.women, r.total, r.outSlots, r.inSlots]));
+      }
+
+      const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+  </script>
+</body>
+</html>

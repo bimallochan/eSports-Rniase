@@ -872,6 +872,115 @@
       .hero-sub, .status-row, .receipt-actions, .bottom-bar, .demo-chip { display: none !important; }
       .card { box-shadow: none; border-color: #cbd5e1; }
     }
+    /* Edit My Registration Bar & Card */
+    .edit-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: #1e3a8a;
+    }
+    .edit-bar-btn {
+      background: #1d4ed8;
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.15s;
+    }
+    .edit-bar-btn:hover { opacity: 0.92; }
+    .edit-lookup-card {
+      display: none;
+      background: #fff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 26px -14px rgba(29, 78, 216, 0.28);
+    }
+    .edit-lookup-card.open { display: block; }
+    .edit-lookup-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+    .edit-lookup-sub {
+      font-size: 12.5px;
+      color: #64748b;
+      margin-bottom: 12px;
+    }
+    .edit-lookup-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-edit-load {
+      background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      flex: 1;
+      min-width: 150px;
+    }
+    .btn-edit-cancel {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .edit-lookup-msg {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #b91c1c;
+      margin-top: 8px;
+      min-height: 16px;
+    }
+    .editing-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      color: #92400e;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .editing-banner.show { display: flex; }
+    .editing-banner button {
+      background: #fff;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
   </style>
 </head>
 <body>
@@ -908,8 +1017,38 @@
       <span>Preview Mode — Set <code>API_URL</code> in <code>index.html</code> to connect Google Sheets on Vercel.</span>
     </div>
 
+    <!-- Edit Existing Registration -->
+    <div class="edit-bar" id="editBar">
+      <span><strong>Already registered?</strong> Need to change events or partner?</span>
+      <button type="button" class="edit-bar-btn" id="openEditBtn">Edit My Form</button>
+    </div>
+
+    <div class="edit-lookup-card" id="editLookupCard">
+      <div class="edit-lookup-title">Load Your Submitted Form</div>
+      <div class="edit-lookup-sub">Enter your Registration ID (from your slip) and registered 10-digit mobile number.</div>
+      <div class="grid grid-2">
+        <div class="field">
+          <label for="lookupRegId">Registration ID <span class="req">*</span></label>
+          <input type="text" id="lookupRegId" placeholder="e.g. RIASE-2027-0001" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="lookupPhone">Registered Mobile No <span class="req">*</span></label>
+          <input type="tel" id="lookupPhone" inputmode="numeric" maxlength="10" placeholder="10-digit mobile" autocomplete="off" />
+        </div>
+      </div>
+      <div class="edit-lookup-actions">
+        <button type="button" class="btn-edit-load" id="loadEditBtn">Load My Form</button>
+        <button type="button" class="btn-edit-cancel" id="cancelLookupBtn">Close</button>
+      </div>
+      <div class="edit-lookup-msg" id="editLookupMsg"></div>
+    </div>
+
     <!-- Form -->
     <form id="sportsForm" novalidate>
+      <div class="editing-banner" id="editingBanner">
+        <span>✏️ Editing <strong id="editingIdLabel"></strong> — update details and click <strong>Save Changes</strong>.</span>
+        <button type="button" id="cancelEditModeBtn">Cancel Edit</button>
+      </div>
       <!-- 1. Student Details -->
       <section class="card">
         <div class="card-head">
@@ -1104,7 +1243,7 @@
 
   <script>
     // VERCEL SETUP: Paste your Apps Script Web App URL (ending with /exec) inside the quotes below.
-    const API_URL = 'https://script.google.com/macros/s/AKfycbw1Ca7y9oMcIhkkmgbwoiHEtytUwObCwWnFoEI2vKSI4p2BKqr2-36BjRVe7e75Mb2s/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzAcuzRmsuXr8gi5jDK9JD1aj5qlcr8fPQ7Qjtu7nST6rLSFbu3MFseZou99lMyrfyM/exec';
 
     const APP_CONFIG = {
       maxOutdoor: 4,
@@ -1328,6 +1467,153 @@
       }
     });
 
+    // Edit-mode state & helpers
+    let editState = null; // { regId, originalPhone }
+    const editBar = document.getElementById('editBar');
+    const editLookupCard = document.getElementById('editLookupCard');
+    const editLookupMsg = document.getElementById('editLookupMsg');
+    const editingBanner = document.getElementById('editingBanner');
+    const editingIdLabel = document.getElementById('editingIdLabel');
+    const loadEditBtn = document.getElementById('loadEditBtn');
+
+    function setCustomSelectValue(hiddenId, val) {
+      const hidden = document.getElementById(hiddenId);
+      if (!hidden) return;
+      const cs = hidden.closest('.cselect');
+      if (!cs) return;
+      const trigger = cs.querySelector('.cselect-trigger');
+      const valueEl = cs.querySelector('.cselect-value');
+      const opts = Array.from(cs.querySelectorAll('.cselect-opt'));
+      hidden.value = val;
+      valueEl.textContent = val || (cs.dataset.placeholder || 'Select');
+      trigger.classList.toggle('has-value', Boolean(val));
+      opts.forEach(o => o.classList.toggle('selected', o.dataset.value === val));
+    }
+
+    function parsePartnerDetails(raw) {
+      Object.keys(partnerValues).forEach(k => delete partnerValues[k]);
+      const str = String(raw || '').trim();
+      if (!str || str === 'N/A') return;
+      str.split('|').forEach(part => {
+        const idx = part.indexOf(':');
+        if (idx > 0) {
+          const ev = part.slice(0, idx).trim();
+          const val = part.slice(idx + 1).trim();
+          partnerValues[ev] = val;
+        }
+      });
+    }
+
+    function populateFormForEdit(regId, data) {
+      clearAlert();
+      editState = { regId, originalPhone: data.phone };
+      editLookupCard.classList.remove('open');
+      editBar.style.display = 'none';
+      editingIdLabel.textContent = regId;
+      editingBanner.classList.add('show');
+      submitBtn.innerHTML = '<span>Save Changes</span>';
+
+      document.getElementById('fullName').value = data.fullName || '';
+      document.getElementById('rollNo').value = data.rollNo || '';
+      document.getElementById('phone').value = data.phone || '';
+      setCustomSelectValue('course', data.course || '');
+      setCustomSelectValue('year', data.year || '');
+      setCustomSelectValue('gender', data.gender || '');
+
+      // Render gender-specific outdoor list, then tick saved events
+      renderOutdoor(data.gender);
+      const outSet = new Set(data.outdoorEvents || []);
+      document.querySelectorAll('input[name="outdoorEvents"]').forEach(cb => {
+        cb.checked = outSet.has(cb.value);
+      });
+      updateLimits('outdoorEvents', APP_CONFIG.maxOutdoor, outdoorCounter, barOutdoor, 'Outdoor');
+
+      // Tick indoor events & restore per-event partners
+      const inSet = new Set(data.indoorEvents || []);
+      document.querySelectorAll('input[name="indoorEvents"]').forEach(cb => {
+        cb.checked = inSet.has(cb.value);
+      });
+      updateLimits('indoorEvents', APP_CONFIG.maxIndoor, indoorCounter, barIndoor, 'Indoor');
+      parsePartnerDetails(data.partnerDetails || '');
+      updatePartnerBox();
+
+      document.getElementById('declaration').checked = true;
+      document.getElementById('receiptScreen').style.display = 'none';
+      form.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function exitEditMode() {
+      editState = null;
+      editingBanner.classList.remove('show');
+      editBar.style.display = 'flex';
+      submitBtn.innerHTML = '<span>Submit Registration</span>';
+    }
+
+    document.getElementById('openEditBtn').addEventListener('click', () => {
+      editLookupMsg.textContent = '';
+      editLookupCard.classList.toggle('open');
+      if (editLookupCard.classList.contains('open')) {
+        document.getElementById('lookupRegId').focus();
+      }
+    });
+    document.getElementById('cancelLookupBtn').addEventListener('click', () => {
+      editLookupCard.classList.remove('open');
+      editLookupMsg.textContent = '';
+    });
+    document.getElementById('cancelEditModeBtn').addEventListener('click', () => {
+      exitEditMode();
+      resetForm();
+    });
+    document.getElementById('lookupPhone').addEventListener('input', e => {
+      e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10);
+    });
+
+    loadEditBtn.addEventListener('click', async () => {
+      const regId = document.getElementById('lookupRegId').value.trim().toUpperCase();
+      const phone = document.getElementById('lookupPhone').value.trim();
+      editLookupMsg.textContent = '';
+      if (!regId) { editLookupMsg.textContent = 'Enter your Registration ID.'; return; }
+      if (!/^[6-9]\d{9}$/.test(phone)) { editLookupMsg.textContent = 'Enter your registered 10-digit mobile number.'; return; }
+
+      loadEditBtn.disabled = true;
+      loadEditBtn.textContent = 'Finding...';
+
+      const finish = () => {
+        loadEditBtn.disabled = false;
+        loadEditBtn.textContent = 'Load My Form';
+      };
+
+      if (hasAPI) {
+        try {
+          const url = `${API_URL}?action=lookup&regId=${encodeURIComponent(regId)}&phone=${encodeURIComponent(phone)}&_t=${Date.now()}`;
+          const resp = await fetch(url, { method: 'GET', redirect: 'follow' });
+          const res = await resp.json();
+          finish();
+          if (res && res.success) populateFormForEdit(res.regId, res.data);
+          else editLookupMsg.textContent = (res && res.message) || 'Could not find your registration.';
+        } catch (err) {
+          finish();
+          editLookupMsg.textContent = 'Network error. Please try again.';
+        }
+      } else if (isGAS) {
+        google.script.run
+          .withSuccessHandler(res => {
+            finish();
+            if (res && res.success) populateFormForEdit(res.regId, res.data);
+            else editLookupMsg.textContent = (res && res.message) || 'Could not find your registration.';
+          })
+          .withFailureHandler(err => {
+            finish();
+            editLookupMsg.textContent = 'Error: ' + err.message;
+          })
+          .lookupRegistration(regId, phone);
+      } else {
+        finish();
+        editLookupMsg.textContent = 'Connect API_URL to load saved registrations.';
+      }
+    });
+
     form.addEventListener('submit', async e => {
       e.preventDefault();
       clearAlert();
@@ -1362,14 +1648,17 @@
       }
       if (!declaration) return showAlert('Please tick the declaration checkbox.');
 
-      const payload = { fullName, rollNo, gender, course, year, phone, outdoorEvents, indoorEvents, partnerDetails, declaration };
+      const isEdit = Boolean(editState);
+      const payload = isEdit
+        ? { action: 'update', regId: editState.regId, originalPhone: editState.originalPhone, fullName, rollNo, gender, course, year, phone, outdoorEvents, indoorEvents, partnerDetails, declaration }
+        : { fullName, rollNo, gender, course, year, phone, outdoorEvents, indoorEvents, partnerDetails, declaration };
 
       submitBtn.disabled = true;
-      submitBtn.innerHTML = '<span class="spinner"></span><span>Submitting...</span>';
+      submitBtn.innerHTML = `<span class="spinner"></span><span>${isEdit ? 'Saving Changes...' : 'Submitting...'}</span>`;
 
       const done = () => {
         submitBtn.disabled = false;
-        submitBtn.innerHTML = '<span>Submit Registration</span>';
+        submitBtn.innerHTML = `<span>${editState ? 'Save Changes' : 'Submit Registration'}</span>`;
       };
 
       if (hasAPI) {
@@ -1381,28 +1670,38 @@
           });
           const res = await resp.json();
           done();
-          if (res && res.success) showReceipt(res.regId, res.timestamp, res.summary);
-          else showAlert((res && res.message) || 'Submission failed.');
+          if (res && res.success) {
+            exitEditMode();
+            showReceipt(res.regId, res.timestamp, res.summary);
+          } else {
+            showAlert((res && res.message) || (isEdit ? 'Update failed.' : 'Submission failed.'));
+          }
         } catch (err) {
           done();
           showAlert('Network error. Please try again.');
         }
       } else if (isGAS) {
-        google.script.run
+        const runner = google.script.run
           .withSuccessHandler(res => {
             done();
-            if (res && res.success) showReceipt(res.regId, res.timestamp, res.summary);
-            else showAlert((res && res.message) || 'Submission failed.');
+            if (res && res.success) {
+              exitEditMode();
+              showReceipt(res.regId, res.timestamp, res.summary);
+            } else {
+              showAlert((res && res.message) || (isEdit ? 'Update failed.' : 'Submission failed.'));
+            }
           })
           .withFailureHandler(err => {
             done();
             showAlert('Error: ' + err.message);
-          })
-          .submitForm(payload);
+          });
+        if (isEdit) runner.updateForm(payload);
+        else runner.submitForm(payload);
       } else {
         setTimeout(() => {
           done();
-          showReceipt('DEMO-2027-' + Math.floor(1000 + Math.random() * 9000), new Date().toLocaleString('en-IN'), payload);
+          exitEditMode();
+          showReceipt(isEdit ? payload.regId : ('DEMO-2027-' + Math.floor(1000 + Math.random() * 9000)), new Date().toLocaleString('en-IN'), payload);
         }, 450);
       }
     });
@@ -1426,11 +1725,14 @@
         .join('');
 
       form.style.display = 'none';
+      editBar.style.display = 'none';
+      editLookupCard.classList.remove('open');
       document.getElementById('receiptScreen').style.display = 'block';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function resetForm() {
+      exitEditMode();
       form.reset();
       resetCustomDropdowns();
       Object.keys(partnerValues).forEach(k => delete partnerValues[k]);
@@ -1445,6 +1747,7 @@
       updateLimits('indoorEvents', APP_CONFIG.maxIndoor, indoorCounter, barIndoor, 'Indoor');
       clearAlert();
       document.getElementById('receiptScreen').style.display = 'none';
+      editBar.style.display = 'flex';
       form.style.display = 'block';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
