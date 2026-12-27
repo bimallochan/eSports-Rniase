@@ -255,6 +255,7 @@
     .tab-btn.active[data-tab="girls"] { background: var(--pink); }
     .tab-btn.active[data-tab="doubles"] { background: var(--teal); }
     .tab-btn.active[data-tab="students"] { background: #4f46e5; }
+    .tab-btn.active[data-tab="sports"] { background: #0284c7; }
 
     /* Alerts Strip */
     .alerts-strip {
@@ -561,15 +562,49 @@
       z-index: 60;
     }
 
+    .sport-block-head {
+      padding: 11px 16px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sport-block-head.out-men { background: #1e40af; }
+    .sport-block-head.out-women { background: #9d174d; }
+    .sport-block-head.in-men { background: #0f766e; }
+    .sport-block-head.in-women { background: #be185d; }
+    .sport-block-head h3 { font-family: 'Satoshi', 'Inter', sans-serif; font-size: 14.5px; font-weight: 800; }
+    .sport-print-btn {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #fff;
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sport-print-btn:hover { background: rgba(255,255,255,0.28); }
+    .sign-box { min-width: 96px; }
+    .pos-box { min-width: 68px; }
+
     @media print {
-      .hero-actions, .tabs, .filter-bar, .loading-toast, .alerts-strip, .icon-btn, .modal-backdrop { display: none !important; }
-      body { background: #fff; }
-      .hero { background: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 14px 18px; }
-      .container { margin-top: 12px; padding: 0; max-width: 100%; }
-      .card { box-shadow: none; break-inside: avoid; border-color: #cbd5e1; }
+      .hero-actions, .tabs, .filter-bar, .loading-toast, .alerts-strip, .icon-btn, .modal-backdrop, .sport-print-btn, .no-print { display: none !important; }
+      body { background: #fff; font-size: 11px; }
+      .hero { background: #1e40af !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 12px 16px; }
+      .sport-block-head { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .container { margin-top: 10px; padding: 0; max-width: 100%; }
+      .card { box-shadow: none; break-inside: avoid; page-break-inside: avoid; border: 1px solid #94a3b8; border-radius: 8px; margin-bottom: 14px; }
+      table { min-width: 0 !important; font-size: 10px !important; }
+      th, td { padding: 6px 6px !important; border: 1px solid #cbd5e1; white-space: normal !important; }
+      th { background: #f1f5f9 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .matrix-table { min-width: 0; font-size: 8.5px; }
       .matrix-table th, .matrix-table td { padding: 3px 2px; }
       .print-sign { display: flex !important; }
+      body.print-single-sport .sport-card:not(.is-print-target) { display: none !important; }
+      body.print-single-sport .sport-card.is-print-target { display: block !important; break-inside: auto; }
     }
   </style>
 </head>
@@ -621,6 +656,7 @@
         <button class="tab-btn" data-tab="boys">Boys Report</button>
         <button class="tab-btn" data-tab="girls">Girls Report</button>
         <button class="tab-btn" data-tab="doubles">Doubles Teams</button>
+        <button class="tab-btn" data-tab="sports">Sport Wise</button>
         <button class="tab-btn" data-tab="students">All Students</button>
       </nav>
 
@@ -630,6 +666,7 @@
       <section class="panel" id="panel-boys"></section>
       <section class="panel" id="panel-girls"></section>
       <section class="panel" id="panel-doubles"></section>
+      <section class="panel" id="panel-sports"></section>
       <section class="panel" id="panel-students"></section>
 
       <div class="print-sign">
@@ -837,6 +874,7 @@
       renderGenderPanel('boys', REPORT.boys, 'blue', 'Boys');
       renderGenderPanel('girls', REPORT.girls, 'pink', 'Girls');
       renderDoubles();
+      renderSportWise();
       renderAllStudents();
     }
 
@@ -1212,6 +1250,161 @@
           <td class="left">${contactLinks(d.mobile)}</td>
           <td class="left">${esc(d.partner)}</td>
         </tr>`).join('');
+    }
+
+    function getEventPartner(raw, evName) {
+      const str = String(raw || '').trim();
+      if (!str || str === 'N/A') return '—';
+      const parts = str.split('|');
+      for (let i = 0; i < parts.length; i++) {
+        const p = parts[i].trim();
+        if (p.toLowerCase().indexOf(evName.toLowerCase() + ':') === 0) {
+          return p.substring(evName.length + 1).trim();
+        }
+      }
+      return str;
+    }
+
+    function buildSportBlocks() {
+      const blocks = [];
+      const addBlock = (type, name, genderLabel, colKey) => {
+        const source = genderLabel === 'Men' ? REPORT.boys.students : REPORT.girls.students;
+        const students = source
+          .filter(s => String(s[colKey] || '').indexOf(name) !== -1)
+          .sort((a, b) => a.course.localeCompare(b.course) || a.year.localeCompare(b.year) || a.rollNo.localeCompare(b.rollNo));
+        blocks.push({ id: `${type}_${name}_${genderLabel}`.replace(/[^a-zA-Z0-9]/g, '_'), type, name, gender: genderLabel, students });
+      };
+
+      REPORT.outdoorOverview.forEach(ev => {
+        if (ev.genderRule === 'Both' || ev.genderRule === 'Men') addBlock('Outdoor', ev.name, 'Men', 'outdoorEvents');
+        if (ev.genderRule === 'Both' || ev.genderRule === 'Women') addBlock('Outdoor', ev.name, 'Women', 'outdoorEvents');
+      });
+      REPORT.indoorOverview.forEach(ev => {
+        addBlock('Indoor', ev.name, 'Men', 'indoorEvents');
+        addBlock('Indoor', ev.name, 'Women', 'indoorEvents');
+      });
+      return blocks;
+    }
+
+    function renderSportWise() {
+      const blocks = buildSportBlocks();
+      const names = [...new Set(blocks.map(b => b.name))];
+      const opts = names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+
+      $('panel-sports').innerHTML = `
+        <div class="card no-print">
+          <div class="card-head">
+            <div>
+              <h2>Sport-Wise Student Data (Print / PDF Ready)</h2>
+              <small>Clean event-day sheets with Partner, Sign / Present, and Position columns</small>
+            </div>
+            <div class="filter-bar">
+              <select id="sw-type" onchange="filterSportWise()">
+                <option value="ALL">All Types</option>
+                <option value="Outdoor">Outdoor</option>
+                <option value="Indoor">Indoor</option>
+              </select>
+              <select id="sw-gender" onchange="filterSportWise()">
+                <option value="ALL">Men & Women</option>
+                <option value="Men">Men (Boys)</option>
+                <option value="Women">Women (Girls)</option>
+              </select>
+              <select id="sw-event" onchange="filterSportWise()">
+                <option value="ALL">All Sports</option>
+                ${opts}
+              </select>
+              <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#334155;padding:0 6px;cursor:pointer">
+                <input type="checkbox" id="sw-hide-empty" checked onchange="filterSportWise()" /> Hide empty
+              </label>
+              <button type="button" class="btn-primary" style="width:auto;padding:8px 14px;font-size:12.5px;border-radius:9px" onclick="window.print()">⎙ Print All PDF</button>
+            </div>
+          </div>
+        </div>
+        <div id="sw-blocks"></div>
+      `;
+      filterSportWise();
+    }
+
+    function filterSportWise() {
+      const type = $('sw-type')?.value || 'ALL';
+      const gender = $('sw-gender')?.value || 'ALL';
+      const ev = $('sw-event')?.value || 'ALL';
+      const hideEmpty = $('sw-hide-empty')?.checked ?? true;
+      const container = $('sw-blocks');
+      if (!container) return;
+
+      const list = buildSportBlocks().filter(b => {
+        if (type !== 'ALL' && b.type !== type) return false;
+        if (gender !== 'ALL' && b.gender !== gender) return false;
+        if (ev !== 'ALL' && b.name !== ev) return false;
+        if (hideEmpty && b.students.length === 0) return false;
+        return true;
+      });
+
+      if (!list.length) {
+        container.innerHTML = '<div class="card"><div class="empty">No matching sport sheets found. Uncheck "Hide empty" to see all sports.</div></div>';
+        return;
+      }
+
+      container.innerHTML = list.map(b => {
+        const cls = b.type === 'Outdoor' ? (b.gender === 'Men' ? 'out-men' : 'out-women') : (b.gender === 'Men' ? 'in-men' : 'in-women');
+        const isDbl = b.type === 'Indoor' && b.name.toLowerCase().includes('double');
+        const rows = b.students.length
+          ? b.students.map((s, idx) => `
+              <tr>
+                <td>${idx + 1}</td>
+                <td>${esc(s.regId)}</td>
+                <td class="left"><strong>${esc(s.name)}</strong></td>
+                <td>${esc(s.rollNo)}</td>
+                <td>${esc(s.course)} (${esc(s.year)})</td>
+                <td class="left">${contactLinks(s.mobile)}</td>
+                ${isDbl ? `<td class="left">${esc(getEventPartner(s.partnerDetails, b.name))}</td>` : ''}
+                <td class="sign-box"></td>
+                <td class="pos-box"></td>
+              </tr>`).join('')
+          : `<tr><td colspan="${isDbl ? 9 : 8}" class="empty">No students registered yet.</td></tr>`;
+
+        return `
+          <div class="card sport-card" id="scard-${b.id}">
+            <div class="sport-block-head ${cls}">
+              <h3>${b.type.toUpperCase()} · ${esc(b.name)} — ${b.gender.toUpperCase()} (${b.students.length} student${b.students.length === 1 ? '' : 's'})</h3>
+              <button type="button" class="sport-print-btn" onclick="printSingleSport('scard-${b.id}')">⎙ Print This Sport</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Sr</th>
+                    <th>Reg ID</th>
+                    <th class="left">Full Name</th>
+                    <th>Roll No</th>
+                    <th>Class</th>
+                    <th class="left">Mobile</th>
+                    ${isDbl ? '<th class="left">Partner</th>' : ''}
+                    <th class="sign-box">Sign / Present</th>
+                    <th class="pos-box">Position</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function printSingleSport(cardId) {
+      document.querySelectorAll('.sport-card').forEach(c => c.classList.remove('is-print-target'));
+      const el = $(cardId);
+      if (!el) return;
+      el.classList.add('is-print-target');
+      document.body.classList.add('print-single-sport');
+      const cleanup = () => {
+        document.body.classList.remove('print-single-sport');
+        el.classList.remove('is-print-target');
+        window.removeEventListener('afterprint', cleanup);
+      };
+      window.addEventListener('afterprint', cleanup);
+      window.print();
     }
 
     function renderAllStudents() {
