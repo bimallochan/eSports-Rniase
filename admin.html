@@ -1429,9 +1429,9 @@
             </div>
           </div>
           <div class="table-wrap">
-            <table style="min-width:960px">
+            <table style="min-width:1030px">
               <thead>
-                <tr><th>Sr</th><th class="left">Name & Reg ID</th><th>Roll No</th><th>Gender</th><th>Class</th><th class="left">Contact</th><th>Out</th><th>In</th><th class="left">Events</th></tr>
+                <tr><th>Sr</th><th class="left">Name & Reg ID</th><th>Roll No</th><th>Gender</th><th>Class</th><th class="left">Contact</th><th>Out</th><th>In</th><th class="left">Events</th><th class="no-print">Action</th></tr>
               </thead>
               <tbody id="all-students-body"></tbody>
             </table>
@@ -1458,7 +1458,7 @@
 
       const tbody = $('all-students-body');
       if (!list.length) {
-        tbody.innerHTML = '<tr><td colspan="9" class="empty">No matching students found.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="10" class="empty">No matching students found.</td></tr>';
         return;
       }
       tbody.innerHTML = list.map((s, i) => `
@@ -1475,7 +1475,40 @@
             ${s.outdoorEvents && s.outdoorEvents !== 'None' ? `<span class="pill out">Out</span> ${esc(s.outdoorEvents)}<br>` : ''}
             ${s.indoorEvents && s.indoorEvents !== 'None' ? `<span class="pill in">In</span> ${esc(s.indoorEvents)}` : ''}
           </td>
+          <td class="no-print">
+            <button type="button" onclick="deleteStudentEntry('${esc(s.regId).replace(/'/g, "\\'")}', '${esc(s.name).replace(/'/g, "\\'")}')"
+              style="background:#fff1f2;border:1px solid #fecdd3;color:#e11d48;border-radius:8px;padding:5px 10px;font-size:11.5px;font-weight:700;cursor:pointer">
+              Remove
+            </button>
+          </td>
         </tr>`).join('');
+    }
+
+    async function deleteStudentEntry(regId, name) {
+      const pin = sessionStorage.getItem(PIN_KEY);
+      if (!pin) return logout();
+      const ok = confirm(`Permanently remove "${name}" (${regId}) from Google Sheets?`);
+      if (!ok) return;
+
+      showToast(`Removing ${regId}...`);
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'deleteEntry', pin, regId })
+        });
+        const data = await res.json();
+        hideToast();
+        if (!data || !data.success) {
+          alert((data && data.message) || 'Could not remove entry. Make sure latest Code.gs is deployed.');
+          return;
+        }
+        showToast(data.message || `Removed ${regId}`);
+        setTimeout(() => loadReport(), 500);
+      } catch (err) {
+        hideToast();
+        alert('Network error. Please try again.');
+      }
     }
 
     function exportActiveCSV() {
