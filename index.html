@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Annual Athletic Meet 2027 · Radhanath IASE, Kataka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --subtle: #f4f4f5;
+      --ink: #09090b;
+      --ink-2: #3f3f46;
+      --muted: #71717a;
+      --border: #e4e4e7;
+      --border-hover: #a1a1aa;
+
+      --track: #ea580c;
+      --track-soft: #fff7ed;
+      --track-border: #fed7aa;
+
+      --court: #0d9488;
+      --court-soft: #f0fdfa;
+      --court-border: #99f6e4;
+
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --ok: #16a34a;
+      --ok-soft: #f0fdf4;
+
+      --radius: 14px;
+      --radius-sm: 10px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 98px;
+    }
+
+    /* Subtle Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 35;
+      background: rgba(250, 250, 250, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: 'Satoshi', 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--ink);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .live-dot {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.5);
+      animation: pulse 2.2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.5); }
+      70% { box-shadow: 0 0 0 5px rgba(22, 163, 74, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+    }
+
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 20px 14px 24px;
+    }
+
+    /* Editorial Minimalist Hero */
+    .hero {
+      padding: 6px 2px 22px;
+    }
+
+    .eyebrow {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--track);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-family: 'Satoshi', 'Inter', sans-serif;
+      font-size: clamp(27px, 6.2vw, 38px);
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .hero-sub {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-bottom: 16px;
+      max-width: 520px;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-2);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+
+    .meta-pill svg { color: var(--muted); flex-shrink: 0; }
+
+    /* Step Chips */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .step-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 0.2s var(--ease);
+    }
+
+    .step-chip .num {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+      background: var(--subtle);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .step-chip.active {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .step-chip.active .num {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .demo-banner {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #92400e;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      padding: 9px 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      margin-bottom: 14px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-family: 'Satoshi', 'Inter', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .card-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .badge-count {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      color: var(--ink-2);
+      background: var(--subtle);
+      transition: all 0.2s var(--ease);
+    }
+
+    .badge-count.track.has {
+      background: var(--track-soft);
+      border-color: var(--track-border);
+      color: var(--track);
+    }
+
+    .badge-count.court.has {
+      background: var(--court-soft);
+      border-color: var(--court-border);
+      color: var(--court);
+    }
+
+    .badge-count.full {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    /* Mini Progress Bar inside Event Cards */
+    .limit-bar {
+      height: 3px;
+      background: var(--subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .limit-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.28s var(--ease);
+    }
+
+    .limit-fill.track { background: var(--track); }
+    .limit-fill.court { background: var(--court); }
+
+    /* Form Fields */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      margin-bottom: 6px;
+    }
+
+    .req { color: var(--track); }
+
+    input[type="text"],
+    input[type="tel"],
+    textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 13px;
+      font-size: 16px;
+      font-family: inherit;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #a1a1aa;
+      font-size: 14.5px;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(9, 9, 11, 0.08);
+    }
+
+    .hint {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    /* Custom Dropdown UI */
+    .cselect {
+      position: relative;
+      width: 100%;
+    }
+
+    .cselect-trigger {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 13px;
+      font-size: 15.5px;
+      font-family: inherit;
+      color: #a1a1aa;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
+    }
+
+    .cselect-trigger:hover { border-color: var(--border-hover); }
+
+    .cselect-trigger.has-value {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .cselect.open .cselect-trigger,
+    .cselect-trigger:focus {
+      outline: none;
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(9, 9, 11, 0.08);
+    }
+
+    .cselect-chevron {
+      color: var(--muted);
+      flex-shrink: 0;
+      transition: transform 0.2s var(--ease);
+    }
+
+    .cselect.open .cselect-chevron {
+      transform: rotate(180deg);
+      color: var(--ink);
+    }
+
+    .cselect-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 5px;
+      box-shadow: 0 14px 36px -10px rgba(9, 9, 11, 0.18), 0 2px 6px rgba(9, 9, 11, 0.05);
+      z-index: 60;
+      opacity: 0;
+      transform: translateY(-6px) scale(0.985);
+      pointer-events: none;
+      transition: opacity 0.15s var(--ease), transform 0.17s var(--ease);
+    }
+
+    .cselect.open .cselect-menu {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .cselect-opt {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 14.5px;
+      font-weight: 500;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.12s ease;
+    }
+
+    .cselect-opt:hover { background: var(--subtle); }
+
+    .cselect-opt.selected {
+      background: var(--ink);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .cselect-opt svg {
+      opacity: 0;
+      transform: scale(0.7);
+      transition: all 0.14s var(--ease);
+    }
+
+    .cselect-opt.selected svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Event Cards */
+    .event-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .ev-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-height: 50px;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.16s var(--ease);
+    }
+
+    .ev-card:active:not(.disabled) { transform: scale(0.988); }
+
+    .ev-card:hover:not(.disabled) {
+      border-color: var(--border-hover);
+    }
+
+    .ev-card input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .ev-check {
+      width: 19px;
+      height: 19px;
+      border-radius: 6px;
+      border: 1.6px solid #d4d4d8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #fff;
+      transition: all 0.16s var(--ease);
+    }
+
+    .ev-check svg {
+      width: 12px;
+      height: 12px;
+      opacity: 0;
+      transform: scale(0.6);
+      transition: all 0.16s var(--ease);
+    }
+
+    .ev-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .ev-card.selected {
+      border-color: var(--track);
+      background: var(--track-soft);
+    }
+
+    .ev-card.selected .ev-name { font-weight: 600; color: #9a3412; }
+
+    .ev-card.selected .ev-check {
+      background: var(--track);
+      border-color: var(--track);
+    }
+
+    .ev-card.selected .ev-check svg { opacity: 1; transform: scale(1); }
+
+    .ev-card.court.selected {
+      border-color: var(--court);
+      background: var(--court-soft);
+    }
+
+    .ev-card.court.selected .ev-name { color: #115e59; }
+
+    .ev-card.court.selected .ev-check {
+      background: var(--court);
+      border-color: var(--court);
+    }
+
+    .ev-card.disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      background: var(--subtle);
+    }
+
+    .ev-tag {
+      margin-left: auto;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2.5px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ev-tag.only { background: var(--track-soft); color: var(--track); }
+    .ev-tag.partner { background: var(--court-soft); color: var(--court); border: 1px solid var(--court-border); }
+
+    .empty-box {
+      padding: 28px 16px;
+      text-align: center;
+      border: 1px dashed #d4d4d8;
+      border-radius: var(--radius-sm);
+      background: var(--subtle);
+      color: var(--muted);
+      font-size: 13.5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Smooth Conditional Partner Box */
+    .cond-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.26s var(--ease), opacity 0.2s var(--ease), margin-top 0.26s var(--ease);
+    }
+
+    .cond-wrap > div { overflow: hidden; }
+
+    .cond-wrap.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 14px;
+    }
+
+    .partner-box {
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: var(--court-soft);
+      border: 1px solid var(--court-border);
+    }
+
+    /* Declaration */
+    .warn-line {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--danger);
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 13px;
+    }
+
+    .warn-line svg { flex-shrink: 0; }
+
+    .decl {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+
+    .decl input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    /* Error Alert */
+    .alert {
+      display: none;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 14px;
+      animation: shake 0.25s ease;
+    }
+
+    .alert.show { display: flex; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+
+    /* Sticky Bottom Dock */
+    .dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    }
+
+    .dock-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .dock-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 108px;
+      flex-shrink: 0;
+    }
+
+    .dock-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .dot.track { background: var(--track); }
+    .dot.court { background: var(--court); }
+
+    .btn {
+      flex: 1;
+      min-height: 46px;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s var(--ease);
+    }
+
+    .btn:active:not(:disabled) { transform: scale(0.985); }
+
+    .btn-dark {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .btn-dark:hover:not(:disabled) { background: #27272a; }
+    .btn-dark:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-light {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .btn-light:hover { background: var(--subtle); }
+
+    .spinner {
+      width: 15px;
+      height: 15px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Ticket Confirmation Pass */
+    #receiptScreen {
+      display: none;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .pass-head {
+      background: var(--ink);
+      color: #fff;
+      padding: 24px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pass-head small {
+      display: block;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #a1a1aa;
+      margin-bottom: 3px;
+    }
+
+    .pass-head h2 {
+      font-family: 'Satoshi', 'Inter', sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .pass-ok {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--ok);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .pass-id {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 16px 20px;
+      border-bottom: 1.5px dashed var(--border);
+      background: var(--subtle);
+    }
+
+    .pass-id small {
+      display: block;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .pass-id strong {
+      font-family: 'Satoshi', 'Inter', sans-serif;
+      font-size: 21px;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+    }
+
+    .copy-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .pass-body { padding: 8px 20px 10px; }
+
+    .pass-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+
+    .pass-row:last-child { border-bottom: none; }
+    .pass-row .k { color: var(--muted); flex-shrink: 0; }
+    .pass-row .v { font-weight: 600; text-align: right; color: var(--ink); word-break: break-word; }
+
+    .pass-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 12px 20px 20px;
+    }
+
+    @media (min-width: 580px) {
+      body { padding-bottom: 48px; }
+      .wrap { padding: 28px 20px 32px; }
+      .card { padding: 24px 22px; }
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+      .event-grid { grid-template-columns: 1fr 1fr; }
+      .dock {
+        position: static;
+        background: transparent;
+        backdrop-filter: none;
+        border-top: none;
+        padding: 4px 0 0;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .steps { gap: 6px; }
+      .step-chip { padding: 8px 7px; font-size: 11px; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .topbar, .dock, .pass-actions, .demo-banner { display: none !important; }
+      .card { border-color: #d4d4d8; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Topbar -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">R</span>
+        <span>Radhanath IASE</span>
+      </div>
+      <div class="status-pill">
+        <span class="live-dot"></span>
+        <span>Till 05 Jan 2027</span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <!-- Minimalist Hero -->
+    <header class="hero">
+      <div class="eyebrow">Notice No. 2040 · Session 2026–27</div>
+      <h1>Annual Athletic Meet 2027 &amp; Indoor Games</h1>
+      <p class="hero-sub">Register once using your Roll Number. Choose up to <strong>4 Outdoor</strong> and <strong>4 Indoor</strong> events.</p>
+      <div class="meta-pills">
+        <span class="meta-pill">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Inauguration: 11 Jan, 2:30 PM
+        </span>
+        <span class="meta-pill">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          12–13 Jan · Sunshine Field
+        </span>
+      </div>
+    </header>
+
+    <!-- Progress Steps -->
+    <div class="steps" id="stepBar">
+      <div class="step-chip active" id="st1"><span class="num">01</span>Details</div>
+      <div class="step-chip" id="st2"><span class="num">02</span>Outdoor</div>
+      <div class="step-chip" id="st3"><span class="num">03</span>Indoor</div>
+    </div>
+
+    <div class="demo-banner" id="demoBanner">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span>Preview Mode — Set <code>API_URL</code> in <code>index.html</code> to connect Google Sheets on Vercel.</span>
+    </div>
+
+    <!-- Form -->
+    <form id="sportsForm" novalidate>
+      <!-- 01 Student Details -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Student Details</div>
+            <div class="card-sub">Match details with your college ID</div>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="field">
+            <label for="fullName">Full Name <span class="req">*</span></label>
+            <input type="text" id="fullName" placeholder="Your full name" autocomplete="name" required />
+          </div>
+
+          <div class="field">
+            <label for="rollNo">Roll Number <span class="req">*</span></label>
+            <input type="text" id="rollNo" placeholder="e.g. 26BED012" autocomplete="off" required />
+            <div class="hint">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              One submission per roll no
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Course <span class="req">*</span></label>
+            <div class="cselect" data-target="course" data-placeholder="Select course">
+              <input type="hidden" id="course" />
+              <button type="button" class="cselect-trigger" aria-haspopup="listbox" aria-expanded="false">
+                <span class="cselect-value">Select course</span>
+                <svg class="cselect-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="cselect-menu" role="listbox">
+                <button type="button" class="cselect-opt" data-value="B.Ed."><span>B.Ed.</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></button>
+                <button type="button" class="cselect-opt" data-value="M.Ed."><span>M.Ed.</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Year <span class="req">*</span></label>
+            <div class="cselect" data-target="year" data-placeholder="Select year">
+              <input type="hidden" id="year" />
+              <button type="button" class="cselect-trigger" aria-haspopup="listbox" aria-expanded="false">
+                <span class="cselect-value">Select year</span>
+                <svg class="cselect-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="cselect-menu" role="listbox">
+                <button type="button" class="cselect-opt" data-value="1st Year"><span>1st Year</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></button>
+                <button type="button" class="cselect-opt" data-value="2nd Year"><span>2nd Year</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Gender <span class="req">*</span></label>
+            <div class="cselect" data-target="gender" data-placeholder="Select gender">
+              <input type="hidden" id="gender" />
+              <button type="button" class="cselect-trigger" aria-haspopup="listbox" aria-expanded="false">
+                <span class="cselect-value">Select gender</span>
+                <svg class="cselect-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="cselect-menu" role="listbox">
+                <button type="button" class="cselect-opt" data-value="Men"><span>Men</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></button>
+                <button type="button" class="cselect-opt" data-value="Women"><span>Women</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="phone">Mobile Number <span class="req">*</span></label>
+            <input type="tel" id="phone" inputmode="numeric" maxlength="10" placeholder="10-digit WhatsApp no." required />
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 Outdoor Events -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Track &amp; Field (Outdoor)</div>
+            <div class="card-sub" id="outdoorSub">Select Gender above to unlock events</div>
+          </div>
+          <span class="badge-count track" id="outdoorCounter">0 / 4</span>
+        </div>
+        <div class="limit-bar"><div class="limit-fill track" id="outdoorFill"></div></div>
+
+        <div id="outdoorContainer" class="empty-box">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+          <span>Select <strong>Gender</strong> above to load eligible events</span>
+        </div>
+      </section>
+
+      <!-- 03 Indoor Games -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Indoor Games</div>
+            <div class="card-sub">Pick up to 4 games</div>
+          </div>
+          <span class="badge-count court" id="indoorCounter">0 / 4</span>
+        </div>
+        <div class="limit-bar"><div class="limit-fill court" id="indoorFill"></div></div>
+
+        <div id="indoorContainer" class="event-grid"></div>
+
+        <!-- Conditional Doubles Partner Input -->
+        <div class="cond-wrap" id="partnerWrap">
+          <div>
+            <div class="partner-box">
+              <div class="field">
+                <label for="partnerDetails">Partner Name &amp; Roll No <span class="req">*</span></label>
+                <textarea id="partnerDetails" placeholder="e.g. Carom Double: Aman Das (26BED018)"></textarea>
+                <div class="hint" id="partnerHint">Required for Double / Mix Double event(s)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Declaration -->
+      <section class="card">
+        <div class="warn-line">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Once finalized, no new participants will be allowed.</span>
+        </div>
+        <label class="decl">
+          <input type="checkbox" id="declaration" />
+          <span>I confirm these details are accurate and I will report on time at Sunshine Field / campus venue.</span>
+        </label>
+      </section>
+
+      <div class="alert" id="formAlert" role="alert">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span id="formAlertText"></span>
+      </div>
+
+      <!-- Sticky Mobile Dock -->
+      <div class="dock">
+        <div class="dock-inner">
+          <div class="dock-stats">
+            <div class="dock-line"><span class="dot track"></span><span id="dockOut">Outdoor 0/4</span></div>
+            <div class="dock-line"><span class="dot court"></span><span id="dockIn">Indoor 0/4</span></div>
+          </div>
+          <button type="submit" class="btn btn-dark" id="submitBtn">
+            <span>Submit Entry</span>
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <!-- Ticket Receipt -->
+    <section class="card" id="receiptScreen">
+      <div class="pass-head">
+        <div>
+          <small>Radhanath IASE, Kataka</small>
+          <h2>Entry Confirmed</h2>
+        </div>
+        <div class="pass-ok">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+      </div>
+
+      <div class="pass-id">
+        <div>
+          <small>Registration ID</small>
+          <strong id="rRegId">RIASE-2027-0001</strong>
+        </div>
+        <button type="button" class="copy-btn" id="copyIdBtn">Copy ID</button>
+      </div>
+
+      <div class="pass-body" id="receiptList"></div>
+
+      <div class="pass-actions">
+        <button type="button" class="btn btn-light" onclick="window.print()">Print Pass</button>
+        <button type="button" class="btn btn-dark" onclick="resetForm()">New Entry</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // VERCEL SETUP: Paste your Apps Script Web App URL (ending with /exec) inside the quotes below.
+    const API_URL = '';
+
+    const APP_CONFIG = {
+      maxOutdoor: 4,
+      maxIndoor: 4,
+      outdoorEvents: [
+        { name: '100 mtr. Run', gender: 'Both' },
+        { name: '200 mtr. Run', gender: 'Both' },
+        { name: '400 mtr run', gender: 'Both' },
+        { name: '800 mtr run', gender: 'Men', note: 'Men only' },
+        { name: 'Long Jump', gender: 'Both' },
+        { name: 'High Jump', gender: 'Both' },
+        { name: 'Standing Broad Jump', gender: 'Both' },
+        { name: 'Throwing Discus', gender: 'Both' },
+        { name: 'Throwing Javelin', gender: 'Both' },
+        { name: 'Putting the Shot', gender: 'Both' },
+        { name: 'Overhead Throw', gender: 'Both' },
+        { name: 'Spoon Marble', gender: 'Both' },
+        { name: 'Musical Chair', gender: 'Women', note: 'Women only' }
+      ],
+      indoorEvents: [
+        { name: 'Carom Single', isDouble: false },
+        { name: 'Carom Double', isDouble: true },
+        { name: 'Carom Mix Double', isDouble: true },
+        { name: 'Chess', isDouble: false },
+        { name: 'Badminton : Single', isDouble: false },
+        { name: 'Badminton : Double', isDouble: true },
+        { name: 'Skipping', isDouble: false }
+      ]
+    };
+
+    const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>';
+
+    const isGAS = typeof google !== 'undefined' && google.script && google.script.run;
+    const hasAPI = Boolean(API_URL && API_URL.indexOf('/exec') !== -1);
+    if (!isGAS && !hasAPI) {
+      document.getElementById('demoBanner').style.display = 'flex';
+    }
+
+    const form = document.getElementById('sportsForm');
+    const outdoorContainer = document.getElementById('outdoorContainer');
+    const indoorContainer = document.getElementById('indoorContainer');
+    const outdoorCounter = document.getElementById('outdoorCounter');
+    const indoorCounter = document.getElementById('indoorCounter');
+    const outdoorFill = document.getElementById('outdoorFill');
+    const indoorFill = document.getElementById('indoorFill');
+    const dockOut = document.getElementById('dockOut');
+    const dockIn = document.getElementById('dockIn');
+    const partnerWrap = document.getElementById('partnerWrap');
+    const partnerHint = document.getElementById('partnerHint');
+    const formAlert = document.getElementById('formAlert');
+    const formAlertText = document.getElementById('formAlertText');
+    const submitBtn = document.getElementById('submitBtn');
+
+    function showAlert(msg) {
+      formAlertText.textContent = msg;
+      formAlert.classList.add('show');
+      formAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function clearAlert() { formAlert.classList.remove('show'); }
+
+    function getChecked(name) {
+      return Array.from(document.querySelectorAll('input[name="' + name + '"]:checked')).map(el => el.value);
+    }
+
+    function updateLimits(groupName, maxLimit, counterEl, fillEl, dockEl, label, stepId) {
+      const boxes = Array.from(document.querySelectorAll('input[name="' + groupName + '"]'));
+      const count = boxes.filter(b => b.checked).length;
+
+      counterEl.textContent = count + ' / ' + maxLimit;
+      counterEl.classList.toggle('has', count > 0);
+      counterEl.classList.toggle('full', count >= maxLimit);
+      fillEl.style.width = ((count / maxLimit) * 100) + '%';
+      dockEl.textContent = label + ' ' + count + '/' + maxLimit;
+      document.getElementById(stepId).classList.toggle('active', count > 0);
+
+      boxes.forEach(b => {
+        const card = b.closest('.ev-card');
+        card.classList.toggle('selected', b.checked);
+        const disable = !b.checked && count >= maxLimit;
+        b.disabled = disable;
+        card.classList.toggle('disabled', disable);
+      });
+    }
+
+    function renderIndoor() {
+      indoorContainer.innerHTML = APP_CONFIG.indoorEvents.map((e, i) => `
+        <label class="ev-card court" for="in_${i}">
+          <input type="checkbox" name="indoorEvents" value="${e.name}" data-double="${e.isDouble}" id="in_${i}" />
+          <span class="ev-check">${CHECK_SVG}</span>
+          <span class="ev-name">${e.name}</span>
+          ${e.isDouble ? '<span class="ev-tag partner">Partner</span>' : ''}
+        </label>
+      `).join('');
+
+      document.querySelectorAll('input[name="indoorEvents"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          updateLimits('indoorEvents', APP_CONFIG.maxIndoor, indoorCounter, indoorFill, dockIn, 'Indoor', 'st3');
+          updatePartnerBox();
+        });
+      });
+    }
+
+    function updatePartnerBox() {
+      const doubles = Array.from(document.querySelectorAll('input[name="indoorEvents"]:checked'))
+        .filter(el => el.dataset.double === 'true')
+        .map(el => el.value);
+      if (doubles.length) {
+        partnerWrap.classList.add('open');
+        partnerHint.textContent = 'For: ' + doubles.join(', ');
+      } else {
+        partnerWrap.classList.remove('open');
+      }
+    }
+
+    function renderOutdoor(gender) {
+      const list = APP_CONFIG.outdoorEvents.filter(e => e.gender === 'Both' || e.gender === gender);
+      document.getElementById('outdoorSub').textContent = list.length + ' events for ' + gender + ' · max 4';
+
+      outdoorContainer.className = 'event-grid';
+      outdoorContainer.innerHTML = list.map((e, i) => `
+        <label class="ev-card" for="out_${i}">
+          <input type="checkbox" name="outdoorEvents" value="${e.name}" id="out_${i}" />
+          <span class="ev-check">${CHECK_SVG}</span>
+          <span class="ev-name">${e.name}</span>
+          ${e.note ? '<span class="ev-tag only">' + e.note + '</span>' : ''}
+        </label>
+      `).join('');
+
+      document.querySelectorAll('input[name="outdoorEvents"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          updateLimits('outdoorEvents', APP_CONFIG.maxOutdoor, outdoorCounter, outdoorFill, dockOut, 'Outdoor', 'st2');
+        });
+      });
+
+      updateLimits('outdoorEvents', APP_CONFIG.maxOutdoor, outdoorCounter, outdoorFill, dockOut, 'Outdoor', 'st2');
+    }
+
+    renderIndoor();
+
+    // Custom Dropdown Controller
+    const cselects = Array.from(document.querySelectorAll('.cselect'));
+    function closeAllDropdowns(except) {
+      cselects.forEach(cs => {
+        if (cs !== except) {
+          cs.classList.remove('open');
+          cs.querySelector('.cselect-trigger').setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    cselects.forEach(cs => {
+      const trigger = cs.querySelector('.cselect-trigger');
+      const valueEl = cs.querySelector('.cselect-value');
+      const hidden = cs.querySelector('input[type="hidden"]');
+      const opts = Array.from(cs.querySelectorAll('.cselect-opt'));
+
+      trigger.addEventListener('click', e => {
+        e.stopPropagation();
+        const isOpen = cs.classList.contains('open');
+        closeAllDropdowns(cs);
+        cs.classList.toggle('open', !isOpen);
+        trigger.setAttribute('aria-expanded', String(!isOpen));
+      });
+
+      opts.forEach(opt => {
+        opt.addEventListener('click', e => {
+          e.stopPropagation();
+          const val = opt.dataset.value;
+          hidden.value = val;
+          valueEl.textContent = val;
+          trigger.classList.add('has-value');
+          opts.forEach(o => o.classList.toggle('selected', o === opt));
+          cs.classList.remove('open');
+          trigger.setAttribute('aria-expanded', 'false');
+          if (hidden.id === 'gender') renderOutdoor(val);
+        });
+      });
+    });
+
+    document.addEventListener('click', () => closeAllDropdowns());
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAllDropdowns(); });
+
+    function resetCustomDropdowns() {
+      cselects.forEach(cs => {
+        cs.querySelector('input[type="hidden"]').value = '';
+        cs.querySelector('.cselect-value').textContent = cs.dataset.placeholder || 'Select';
+        cs.querySelector('.cselect-trigger').classList.remove('has-value');
+        cs.querySelectorAll('.cselect-opt').forEach(o => o.classList.remove('selected'));
+      });
+      closeAllDropdowns();
+    }
+
+    document.getElementById('phone').addEventListener('input', e => {
+      e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10);
+    });
+
+    document.getElementById('copyIdBtn').addEventListener('click', () => {
+      const id = document.getElementById('rRegId').textContent;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(id).then(() => {
+          const btn = document.getElementById('copyIdBtn');
+          btn.textContent = 'Copied ✓';
+          setTimeout(() => btn.textContent = 'Copy ID', 1500);
+        });
+      }
+    });
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      clearAlert();
+
+      const fullName = document.getElementById('fullName').value.trim();
+      const rollNo = document.getElementById('rollNo').value.trim().toUpperCase();
+      const course = document.getElementById('course').value;
+      const year = document.getElementById('year').value;
+      const gender = document.getElementById('gender').value;
+      const phone = document.getElementById('phone').value.trim();
+      const outdoorEvents = getChecked('outdoorEvents');
+      const indoorEvents = getChecked('indoorEvents');
+      const partnerDetails = document.getElementById('partnerDetails').value.trim();
+      const declaration = document.getElementById('declaration').checked;
+
+      const hasDoubles = Array.from(document.querySelectorAll('input[name="indoorEvents"]:checked'))
+        .some(el => el.dataset.double === 'true');
+
+      if (!fullName) return showAlert('Please enter your Full Name.');
+      if (!rollNo) return showAlert('Please enter your Roll Number.');
+      if (!course) return showAlert('Please select your Course (B.Ed. or M.Ed.).');
+      if (!year) return showAlert('Please select your Year (1st Year or 2nd Year).');
+      if (!gender) return showAlert('Please select your Gender.');
+      if (!/^[6-9]\d{9}$/.test(phone)) return showAlert('Enter a valid 10-digit mobile number.');
+      if (!outdoorEvents.length && !indoorEvents.length) return showAlert('Select at least 1 event.');
+      if (hasDoubles && !partnerDetails) return showAlert('Enter Partner Name & Roll No for Double event(s).');
+      if (!declaration) return showAlert('Please tick the declaration checkbox.');
+
+      const payload = { fullName, rollNo, gender, course, year, phone, outdoorEvents, indoorEvents, partnerDetails, declaration };
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="spinner"></span><span>Submitting...</span>';
+
+      const done = () => {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span>Submit Entry</span>';
+      };
+
+      if (hasAPI) {
+        try {
+          const resp = await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          const res = await resp.json();
+          done();
+          if (res && res.success) {
+            showReceipt(res.regId, res.timestamp, res.summary);
+          } else {
+            showAlert((res && res.message) || 'Submission failed.');
+          }
+        } catch (err) {
+          done();
+          showAlert('Network error. Please try again.');
+        }
+      } else if (isGAS) {
+        google.script.run
+          .withSuccessHandler(res => {
+            done();
+            if (res && res.success) showReceipt(res.regId, res.timestamp, res.summary);
+            else showAlert((res && res.message) || 'Submission failed.');
+          })
+          .withFailureHandler(err => {
+            done();
+            showAlert('Error: ' + err.message);
+          })
+          .submitForm(payload);
+      } else {
+        setTimeout(() => {
+          done();
+          showReceipt('DEMO-2027-' + Math.floor(1000 + Math.random() * 9000), new Date().toLocaleString('en-IN'), payload);
+        }, 400);
+      }
+    });
+
+    function showReceipt(regId, timestamp, s) {
+      document.getElementById('rRegId').textContent = regId;
+      const rows = [
+        ['Name', s.fullName],
+        ['Roll No', s.rollNo],
+        ['Gender', s.gender],
+        ['Course', s.course + ' · ' + s.year],
+        ['Mobile', s.phone],
+        ['Outdoor (' + s.outdoorEvents.length + '/4)', s.outdoorEvents.length ? s.outdoorEvents.join(', ') : 'None'],
+        ['Indoor (' + s.indoorEvents.length + '/4)', s.indoorEvents.length ? s.indoorEvents.join(', ') : 'None']
+      ];
+      if (s.partnerDetails) rows.push(['Partner Details', s.partnerDetails]);
+      rows.push(['Submitted', timestamp]);
+
+      document.getElementById('receiptList').innerHTML = rows
+        .map(([k, v]) => `<div class="pass-row"><span class="k">${k}</span><span class="v">${escapeHtml(v)}</span></div>`)
+        .join('');
+
+      form.style.display = 'none';
+      document.getElementById('stepBar').style.display = 'none';
+      document.getElementById('receiptScreen').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetForm() {
+      form.reset();
+      resetCustomDropdowns();
+      partnerWrap.classList.remove('open');
+      outdoorContainer.className = 'empty-box';
+      outdoorContainer.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>Select <strong>Gender</strong> above to load eligible events</span>';
+      document.getElementById('outdoorSub').textContent = 'Select Gender above to unlock events';
+      outdoorCounter.textContent = '0 / 4';
+      outdoorCounter.classList.remove('has', 'full');
+      outdoorFill.style.width = '0%';
+      dockOut.textContent = 'Outdoor 0/4';
+      document.getElementById('st2').classList.remove('active');
+      updateLimits('indoorEvents', APP_CONFIG.maxIndoor, indoorCounter, indoorFill, dockIn, 'Indoor', 'st3');
+      clearAlert();
+      document.getElementById('receiptScreen').style.display = 'none';
+      document.getElementById('stepBar').style.display = 'grid';
+      form.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
