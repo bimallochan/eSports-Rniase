@@ -1033,11 +1033,10 @@
         <div class="conditional-wrap" id="partnerWrap">
           <div class="conditional-inner">
             <div class="conditional-box">
-              <div class="field">
-                <label for="partnerDetails">Partner Name &amp; Roll No <span class="req">*</span></label>
-                <textarea id="partnerDetails" placeholder="e.g. Carom Double: Aman Das (26BED018)"></textarea>
-                <div class="hint" id="partnerHint">Required for selected Double / Mix Double event(s)</div>
+              <div style="font-size: 12px; font-weight: 700; color: var(--indoor); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 10px;">
+                Partner Details (Doubles)
               </div>
+              <div id="partnerFieldsList" class="grid" style="gap: 12px;"></div>
             </div>
           </div>
         </div>
@@ -1204,15 +1203,35 @@
       });
     }
 
+    const partnerValues = {};
+    const partnerFieldsList = document.getElementById('partnerFieldsList');
+
     function updatePartnerBox() {
       const doubles = Array.from(document.querySelectorAll('input[name="indoorEvents"]:checked'))
         .filter(el => el.dataset.double === 'true')
         .map(el => el.value);
+
       if (doubles.length > 0) {
+        partnerFieldsList.innerHTML = doubles.map((evName, idx) => {
+          const safeVal = escapeHtml(partnerValues[evName] || '');
+          return `
+            <div class="field">
+              <label for="partner_${idx}">${escapeHtml(evName)} — Partner Name &amp; Roll No <span class="req">*</span></label>
+              <input type="text" id="partner_${idx}" data-event="${escapeHtml(evName)}" value="${safeVal}" placeholder="e.g. Aman Das (26BED018)" />
+            </div>
+          `;
+        }).join('');
+
+        partnerFieldsList.querySelectorAll('input[data-event]').forEach(inp => {
+          inp.addEventListener('input', () => {
+            partnerValues[inp.dataset.event] = inp.value;
+          });
+        });
+
         partnerWrap.classList.add('open');
-        partnerHint.textContent = 'For: ' + doubles.join(', ');
       } else {
         partnerWrap.classList.remove('open');
+        partnerFieldsList.innerHTML = '';
       }
     }
 
@@ -1321,11 +1340,15 @@
       const phone = document.getElementById('phone').value.trim();
       const outdoorEvents = getChecked('outdoorEvents');
       const indoorEvents = getChecked('indoorEvents');
-      const partnerDetails = document.getElementById('partnerDetails').value.trim();
       const declaration = document.getElementById('declaration').checked;
-
-      const hasDoubles = Array.from(document.querySelectorAll('input[name="indoorEvents"]:checked'))
-        .some(el => el.dataset.double === 'true');
+      const selectedDoubles = Array.from(document.querySelectorAll('input[name="indoorEvents"]:checked'))
+        .filter(el => el.dataset.double === 'true')
+        .map(el => el.value);
+      const hasDoubles = selectedDoubles.length > 0;
+      const missingPartnerEvent = selectedDoubles.find(ev => !(partnerValues[ev] || '').trim());
+      const partnerDetails = selectedDoubles
+        .map(ev => ev + ': ' + (partnerValues[ev] || '').trim())
+        .join(' | ');
 
       if (!fullName) return showAlert('Please enter your Full Name.');
       if (!rollNo) return showAlert('Please enter your Roll Number.');
@@ -1334,7 +1357,9 @@
       if (!gender) return showAlert('Please select your Gender.');
       if (!/^[6-9]\d{9}$/.test(phone)) return showAlert('Enter a valid 10-digit mobile number.');
       if (!outdoorEvents.length && !indoorEvents.length) return showAlert('Select at least 1 event (Outdoor or Indoor).');
-      if (hasDoubles && !partnerDetails) return showAlert('Enter Partner Name & Roll No for Double / Mix Double event(s).');
+      if (hasDoubles && missingPartnerEvent) {
+        return showAlert('Please enter Partner Name & Roll No for "' + missingPartnerEvent + '".');
+      }
       if (!declaration) return showAlert('Please tick the declaration checkbox.');
 
       const payload = { fullName, rollNo, gender, course, year, phone, outdoorEvents, indoorEvents, partnerDetails, declaration };
@@ -1408,6 +1433,8 @@
     function resetForm() {
       form.reset();
       resetCustomDropdowns();
+      Object.keys(partnerValues).forEach(k => delete partnerValues[k]);
+      partnerFieldsList.innerHTML = '';
       partnerWrap.classList.remove('open');
       outdoorContainer.className = 'empty-state';
       outdoorContainer.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg><span>Select <strong>Gender</strong> above to view events</span>';
