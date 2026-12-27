@@ -608,8 +608,9 @@
         <div class="hero-actions">
           <button class="btn-ghost" onclick="loadReport()">↻ Refresh</button>
           <button class="btn-ghost" onclick="exportActiveCSV()">↓ Export CSV</button>
-          <button class="btn-ghost" onclick="window.print()">⎙ Print Report</button>
-          <button class="btn-ghost danger" onclick="logout()">Lock</button>
+          <button class="btn-ghost" onclick="window.print()">⎙ Print / PDF</button>
+          <button class="btn-ghost danger" onclick="openResetModal()">↺ Reset Data</button>
+          <button class="btn-ghost" onclick="logout()">Lock</button>
         </div>
       </div>
     </header>
@@ -650,6 +651,55 @@
         <button class="modal-close" onclick="closeModal()">×</button>
       </div>
       <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Double-Verification Reset Modal -->
+  <div class="modal-backdrop" id="resetModal" onclick="if(event.target===this)closeResetModal()">
+    <div class="modal" style="max-width:440px">
+      <div class="modal-head" style="background:linear-gradient(135deg,#991b1b,#7f1d1d)">
+        <div>
+          <h3>Reset All Registrations</h3>
+          <small style="color:#fecaca">Double-verification required</small>
+        </div>
+        <button class="modal-close" onclick="closeResetModal()">×</button>
+      </div>
+      <div class="modal-body" style="padding:20px">
+        <!-- Step 1 -->
+        <div id="resetStep1">
+          <p style="font-size:13.5px;color:#334155;margin-bottom:14px;">
+            This will permanently delete <strong id="resetCountLabel" style="color:#991b1b">all</strong> submitted registration rows from Google Sheets. Headers &amp; settings will stay safe.
+          </p>
+          <p style="font-size:12.5px;color:#64748b;background:#fef2f2;border:1px solid #fecaca;padding:10px 12px;border-radius:10px;margin-bottom:16px;">
+            Tip: Click <strong>Export CSV</strong> first if you want a backup copy.
+          </p>
+          <div style="display:flex;gap:8px">
+            <button type="button" class="btn-primary" style="background:#dc2626" onclick="goResetStep2()">Yes, Continue (1/2) →</button>
+            <button type="button" onclick="closeResetModal()" style="padding:12px 16px;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc;color:#334155;font-weight:700;cursor:pointer">Cancel</button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div id="resetStep2" style="display:none">
+          <p style="font-size:13px;color:#334155;margin-bottom:12px;">
+            <strong>Step 2 of 2:</strong> Type <code>RESET</code> and enter your <strong>Admin PIN</strong> to confirm:
+          </p>
+          <input type="text" id="resetWordInput" placeholder="Type RESET" autocomplete="off"
+            style="width:100%;padding:11px 14px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:14px;font-weight:700;margin-bottom:10px;text-transform:uppercase"
+            oninput="checkResetReady()" />
+          <input type="password" id="resetPinInput" inputmode="numeric" placeholder="Admin PIN" autocomplete="off"
+            style="width:100%;padding:11px 14px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:14px;font-weight:700;margin-bottom:10px"
+            oninput="checkResetReady()" />
+          <div id="resetErr" style="font-size:12.5px;color:#b91c1c;font-weight:600;min-height:18px;margin-bottom:10px"></div>
+          <div style="display:flex;gap:8px">
+            <button type="button" id="confirmResetBtn" disabled onclick="executeResetAll()"
+              style="flex:1;padding:12px 16px;border:none;border-radius:12px;background:#991b1b;color:#fff;font-size:14px;font-weight:700;cursor:pointer;opacity:0.5">
+              Permanently Clear All Data
+            </button>
+            <button type="button" onclick="closeResetModal()" style="padding:12px 14px;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc;color:#334155;font-weight:700;cursor:pointer">Cancel</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -874,7 +924,6 @@
         <div class="two-col">
           <div class="card">
             <div class="card-head"><h2>Outdoor Events</h2><small>Click any event to view list</small></div>
-            <div class="chart-box tall"><canvas id="chartOutdoor"></canvas></div>
             <div class="table-wrap">
               <table style="min-width:340px">
                 <thead><tr><th class="left">Event</th><th>Men</th><th>Women</th><th>Total</th><th>Format</th></tr></thead>
@@ -884,7 +933,6 @@
           </div>
           <div class="card">
             <div class="card-head"><h2>Indoor Games</h2><small>Click any game to view list</small></div>
-            <div class="chart-box tall"><canvas id="chartIndoor"></canvas></div>
             <div class="table-wrap">
               <table style="min-width:300px">
                 <thead><tr><th class="left">Game</th><th>Men</th><th>Women</th><th>Total</th></tr></thead>
@@ -950,37 +998,6 @@
         }
       });
 
-      charts.outdoor = new Chart($('chartOutdoor'), {
-        type: 'bar',
-        data: {
-          labels: REPORT.outdoorOverview.map(e => e.name),
-          datasets: [
-            { label: 'Men', data: REPORT.outdoorOverview.map(e => e.men), backgroundColor: '#2563eb' },
-            { label: 'Women', data: REPORT.outdoorOverview.map(e => e.women), backgroundColor: '#db2777' }
-          ]
-        },
-        options: {
-          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-          scales: { x: { stacked: true, beginAtZero: true, ticks: { precision: 0 } }, y: { stacked: true, grid: { display: false }, ticks: { font: { size: 10 } } } },
-          plugins: { legend: { position: 'top' } }
-        }
-      });
-
-      charts.indoor = new Chart($('chartIndoor'), {
-        type: 'bar',
-        data: {
-          labels: REPORT.indoorOverview.map(e => e.name),
-          datasets: [
-            { label: 'Men', data: REPORT.indoorOverview.map(e => e.men), backgroundColor: '#0d9488' },
-            { label: 'Women', data: REPORT.indoorOverview.map(e => e.women), backgroundColor: '#db2777' }
-          ]
-        },
-        options: {
-          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-          scales: { x: { stacked: true, beginAtZero: true, ticks: { precision: 0 } }, y: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 } } } },
-          plugins: { legend: { position: 'top' } }
-        }
-      });
     }
 
     function openEventModal(evName, type) {
@@ -1287,6 +1304,67 @@
       a.download = filename;
       a.click();
       URL.revokeObjectURL(a.href);
+    }
+    function openResetModal() {
+      const count = (REPORT && REPORT.summary) ? REPORT.summary.totalStudents : 0;
+      $('resetCountLabel').textContent = `${count} registration${count === 1 ? '' : 's'}`;
+      $('resetStep1').style.display = 'block';
+      $('resetStep2').style.display = 'none';
+      $('resetWordInput').value = '';
+      $('resetPinInput').value = '';
+      $('resetErr').textContent = '';
+      checkResetReady();
+      $('resetModal').classList.add('open');
+    }
+
+    function closeResetModal() {
+      $('resetModal').classList.remove('open');
+    }
+
+    function goResetStep2() {
+      $('resetStep1').style.display = 'none';
+      $('resetStep2').style.display = 'block';
+      $('resetWordInput').focus();
+    }
+
+    function checkResetReady() {
+      const wordOk = $('resetWordInput').value.trim().toUpperCase() === 'RESET';
+      const pinOk = $('resetPinInput').value.trim().length > 0;
+      const btn = $('confirmResetBtn');
+      const ready = wordOk && pinOk;
+      btn.disabled = !ready;
+      btn.style.opacity = ready ? '1' : '0.5';
+    }
+
+    async function executeResetAll() {
+      const confirmWord = $('resetWordInput').value.trim().toUpperCase();
+      const pin = $('resetPinInput').value.trim();
+      const btn = $('confirmResetBtn');
+      $('resetErr').textContent = '';
+      btn.disabled = true;
+      btn.textContent = 'Clearing...';
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'resetAll', pin, confirmWord })
+        });
+        const data = await res.json();
+        if (!data || !data.success) {
+          $('resetErr').textContent = (data && data.message) || 'Reset failed.';
+          btn.disabled = false;
+          btn.textContent = 'Permanently Clear All Data';
+          return;
+        }
+        closeResetModal();
+        showToast(data.message || 'All registrations cleared!');
+        setTimeout(() => loadReport(), 600);
+      } catch (err) {
+        $('resetErr').textContent = 'Network error. Please try again.';
+        btn.disabled = false;
+        btn.textContent = 'Permanently Clear All Data';
+      }
     }
   </script>
 </body>
