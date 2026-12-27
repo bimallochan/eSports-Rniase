@@ -592,14 +592,34 @@
 
     @media print {
       .hero-actions, .tabs, .filter-bar, .loading-toast, .alerts-strip, .icon-btn, .modal-backdrop, .sport-print-btn, .no-print { display: none !important; }
-      body { background: #fff; font-size: 11px; }
-      .hero { background: #1e40af !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 12px 16px; }
-      .sport-block-head { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { background: #fff; font-size: 11px; color: #0f172a; }
+      .hero {
+        background: #f8fafc !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        border-top: 4px solid #2563eb !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 12px 16px;
+      }
+      .hero-title small, .hero-meta, .meta-chip {
+        color: #475569 !important;
+        background: #e2e8f0 !important;
+      }
+      .sport-block-head {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        border-bottom: 1px solid #cbd5e1;
+      }
+      .sport-block-head.out-men { background: #eff6ff !important; color: #1e3a8a !important; border-left: 4px solid #2563eb; }
+      .sport-block-head.out-women { background: #fdf2f8 !important; color: #831843 !important; border-left: 4px solid #db2777; }
+      .sport-block-head.in-men { background: #f0fdfa !important; color: #115e59 !important; border-left: 4px solid #0d9488; }
+      .sport-block-head.in-women { background: #fff1f2 !important; color: #9f1239 !important; border-left: 4px solid #e11d48; }
       .container { margin-top: 10px; padding: 0; max-width: 100%; }
-      .card { box-shadow: none; break-inside: avoid; page-break-inside: avoid; border: 1px solid #94a3b8; border-radius: 8px; margin-bottom: 14px; }
+      .card { box-shadow: none; break-inside: avoid; page-break-inside: avoid; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 12px; }
       table { min-width: 0 !important; font-size: 10px !important; }
-      th, td { padding: 6px 6px !important; border: 1px solid #cbd5e1; white-space: normal !important; }
-      th { background: #f1f5f9 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      th, td { padding: 6px 6px !important; border: 1px solid #e2e8f0; white-space: normal !important; }
+      th { background: #f8fafc !important; color: #334155 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .matrix-table { min-width: 0; font-size: 8.5px; }
       .matrix-table th, .matrix-table td { padding: 3px 2px; }
       .print-sign { display: flex !important; }
